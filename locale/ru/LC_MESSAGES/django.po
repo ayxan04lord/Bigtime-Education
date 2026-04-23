@@ -1,0 +1,145 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-23 12:00+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14) ? 2 : 3);\n"
+
+#: templates/pages/home/includes/about.html
+msgid "Çoxdilli Dəstək Nümunəsi"
+msgstr "Пример многоязычной поддержки"
+
+#: templates/pages/home/includes/about.html
+msgid "Bu yazılar locale qovluğundakı .po fayllarından gəlir"
+msgstr "Эти тексты берутся из .po файлов в папке locale"
+
+#: templates/pages/home/includes/about.html
+msgid "Başlıq:"
+msgstr "Заголовок:"
+
+#: templates/pages/home/includes/about.html
+msgid "Xaricdə Təhsil Üçün Ən Yaxşı Seçim"
+msgstr "Лучший выбор для образования за рубежом"
+
+#: templates/pages/home/includes/about.html
+msgid "Alt başlıq:"
+msgstr "Подзаголовок:"
+
+#: templates/pages/home/includes/about.html
+msgid "Gələcəyinizə investisiya edin"
+msgstr "Инвестируйте в свое будущее"
+
+#: templates/pages/home/includes/about.html
+msgid "Düymə:"
+msgstr "Кнопка:"
+
+#: templates/pages/home/includes/about.html
+msgid "Daha Ətraflı"
+msgstr "Подробнее"
+
+# Modal translations
+#: templates/includes/modals.html
+msgid "Onlayn Müraciət"
+msgstr "Онлайн заявка"
+
+#: templates/includes/modals.html
+msgid "Müraciət formasını doldurun, biz sizinlə əlaqə saxlayaq"
+msgstr "Заполните форму заявки, мы свяжемся с вами"
+
+#: templates/includes/modals.html
+msgid "Ad və Soyad"
+msgstr "Имя и фамилия"
+
+#: templates/includes/modals.html
+msgid "Adınız və soyadınız"
+msgstr "Ваше имя и фамилия"
+
+#: templates/includes/modals.html
+msgid "Telefon"
+msgstr "Телефон"
+
+#: templates/includes/modals.html
+msgid "+994 XX XXX XX XX"
+msgstr "+994 XX XXX XX XX"
+
+#: templates/includes/modals.html
+msgid "Email"
+msgstr "Email"
+
+#: templates/includes/modals.html
+msgid "email@example.com"
+msgstr "email@example.com"
+
+#: templates/includes/modals.html
+msgid "Şəxsi məlumatlarımın"
+msgstr "Я согласен на обработку моих персональных данных"
+
+#: templates/includes/modals.html
+msgid "işlənməsinə razıyam"
+msgstr ""
+
+#: templates/includes/modals.html
+msgid "və xidmət şərtlərini qəbul edirəm."
+msgstr "и принимаю условия обслуживания."
+
+#: templates/includes/modals.html
+msgid "Müraciət Et"
+msgstr "Подать заявку"
+
+#: templates/includes/modals.html
+msgid "Məlumatlarınız təhlükəsiz şəkildə qorunur"
+msgstr "Ваши данные надежно защищены"
+
+#: templates/includes/modals.html
+msgid "BIG TIME AI Köməkçi"
+msgstr "BIG TIME AI Помощник"
+
+#: templates/includes/modals.html
+msgid "Onlayn"
+msgstr "Онлайн"
+
+#: templates/includes/modals.html
+msgid "Salam! Mən BIG TIME Education AI köməkçisiyəm. Təhsil xidmətlərimiz haqqında hər hansı sualınız varsa, mənə yaza bilərsiniz! 🎓"
+msgstr "Привет! Я AI помощник BIG TIME Education. Если у вас есть вопросы о наших образовательных услугах, пишите мне! 🎓"
+
+#: templates/includes/modals.html
+msgid "Sualınızı yazın..."
+msgstr "Напишите ваш вопрос..."
+
+#: templates/includes/modals.html
+msgid "Rusiyada təhsil haqqında məlumat"
+msgstr "Информация об образовании в России"
+
+#: templates/includes/modals.html
+msgid "Rusiyada təhsil"
+msgstr "Образование в России"
+
+#: templates/includes/modals.html
+msgid "Qəbul şərtləri nələrdir?"
+msgstr "Каковы условия поступления?"
+
+#: templates/includes/modals.html
+msgid "Qəbul şərtləri"
+msgstr "Условия поступления"
+
+#: templates/includes/modals.html
+msgid "Ausbildung proqramları"
+msgstr "Программы Ausbildung"
+
+#: templates/includes/modals.html
+msgid "Ausbildung"
+msgstr "Ausbildung"
+msgstr "Подробнее"

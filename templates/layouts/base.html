@@ -1,0 +1,229 @@
+{% load static %}
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- SEO Meta Tags -->
+    <title>
+      {% if seo_settings and seo_settings.title %} {{ seo_settings.title }} {% else %} {% block title %}BIG TIME Education - Rusiyada Təhsil | Xaricdə Təhsil Mərkəzi{% endblock %} {% endif %}
+    </title>
+
+    <meta
+      name="description"
+      content="{% if seo_settings and seo_settings.description %}{{ seo_settings.description }}{% else %}{% block description %}BIG TIME Education - Rusiya universitetlərində keyfiyyətli təhsil üçün ən etibarlı tərəfdaşınız. 500+ tələbə, 50+ universitet, 15+ ixtisas sahəsi.{% endblock %}{% endif %}"
+    />
+
+    <meta
+      name="keywords"
+      content="{% if seo_settings and seo_settings.keywords %}{{ seo_settings.keywords }}{% else %}{% block keywords %}xaricdə təhsil, rusiyada təhsil, universitet qəbulu, tibb təhsili, mühendislik təhsili, xarici təhsil{% endblock %}{% endif %}"
+    />
+
+    <meta name="author" content="BIG TIME Education" />
+    <meta
+      name="robots"
+      content="{% block robots %}index, follow{% endblock %}"
+    />
+
+    <!-- Google Search Console Verification -->
+    {% if seo_settings and seo_settings.google_search_console_verification %}
+    <meta
+      name="google-site-verification"
+      content="{{ seo_settings.google_search_console_verification }}"
+    />
+    {% endif %}
+
+    <!-- Open Graph / Facebook -->
+    <meta
+      property="og:type"
+      content="{% if seo_settings and seo_settings.og_type %}{{ seo_settings.og_type }}{% else %}website{% endif %}"
+    />
+    <meta
+      property="og:url"
+      content="https://bigtimeeducation.com{{ request.get_full_path }}"
+    />
+    <meta
+      property="og:title"
+      content="{% if seo_settings and seo_settings.og_title %}{{ seo_settings.og_title }}{% else %}{% block og_title %}BIG TIME Education - Rusiyada Təhsil{% endblock %}{% endif %}"
+    />
+    <meta
+      property="og:description"
+      content="{% if seo_settings and seo_settings.og_description %}{{ seo_settings.og_description }}{% else %}{% block og_description %}Rusiya universitetlərində keyfiyyətli təhsil üçün ən etibarlı tərəfdaşınız{% endblock %}{% endif %}"
+    />
+    <meta
+      property="og:image"
+      content="{% if seo_settings and seo_settings.og_image %}https://bigtimeeducation.com{{ seo_settings.og_image.url }}{% else %}https://bigtimeeducation.com{% static 'img/logo.png' %}{% endif %}"
+    />
+
+    <!-- X (Twitter) -->
+    <meta
+      property="twitter:card"
+      content="{% if seo_settings and seo_settings.twitter_card %}{{ seo_settings.twitter_card }}{% else %}summary_large_image{% endif %}"
+    />
+    <meta
+      property="twitter:url"
+      content="https://bigtimeeducation.com{{ request.get_full_path }}"
+    />
+    {% if seo_settings and seo_settings.twitter_site %}
+    <meta property="twitter:site" content="{{ seo_settings.twitter_site }}" />
+    {% endif %} {% if seo_settings and seo_settings.twitter_creator %}
+    <meta
+      property="twitter:creator"
+      content="{{ seo_settings.twitter_creator }}"
+    />
+    {% endif %}
+    <meta
+      property="twitter:title"
+      content="{% if seo_settings and seo_settings.og_title %}{{ seo_settings.og_title }}{% else %}{% block twitter_title %}BIG TIME Education - Rusiyada Təhsil{% endblock %}{% endif %}"
+    />
+    <meta
+      property="twitter:description"
+      content="{% if seo_settings and seo_settings.og_description %}{{ seo_settings.og_description }}{% else %}{% block twitter_description %}Rusiya universitetlərində keyfiyyətli təhsil üçün ən etibarlı tərəfdaşınız{% endblock %}{% endif %}"
+    />
+    <meta
+      property="twitter:image"
+      content="{% if seo_settings and seo_settings.og_image %}https://bigtimeeducation.com{{ seo_settings.og_image.url }}{% else %}https://bigtimeeducation.com{% static 'img/logo.png' %}{% endif %}"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}" />
+    <link rel="apple-touch-icon" href="{% static 'img/logo.png' %}" />
+
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="{% block canonical_url %}https://bigtimeeducation.com{{ request.get_full_path }}{% endblock %}"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "BIG TIME Education",
+        "description": "Rusiya universitetlərində keyfiyyətli təhsil üçün ən etibarlı tərəfdaşınız",
+        "url": "https://bigtimeeducation.com",
+        "logo": "https://bigtimeeducation.com{% static 'img/logo.png' %}",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "AZ",
+          "addressLocality": "Bakı"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+994501234567",
+          "contactType": "customer service"
+        },
+        "sameAs": [
+          "https://www.facebook.com/bigtimeeducation",
+          "https://www.instagram.com/bigtimeeducation"
+        ]
+      }
+    </script>
+
+    {% block structured_data %}{% endblock %}
+
+    <!-- Google Tag Manager -->
+    {% if seo_settings and seo_settings.google_tag_manager_id %}
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(
+        window,
+        document,
+        "script",
+        "dataLayer",
+        "{{ seo_settings.google_tag_manager_id }}",
+      );
+    </script>
+    {% endif %}
+
+    <!-- Google Analytics -->
+    {% if seo_settings and seo_settings.google_analytics_id %}
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id={{ seo_settings.google_analytics_id }}"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "{{ seo_settings.google_analytics_id }}");
+    </script>
+    {% endif %}
+
+    <!-- External Resources -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    {% block extra_css %}{% endblock %}
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#e6e6ff",
+                100: "#ccccff",
+                200: "#9999ff",
+                300: "#6666ff",
+                400: "#3333ff",
+                500: "#0100d6",
+                600: "#0100b8",
+                700: "#01008c",
+                800: "#010070",
+                900: "#010054",
+              },
+              accent: {
+                300: "#fde047",
+                400: "#facc15",
+                500: "#eab308",
+                600: "#ca8a04",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    {% include 'includes/styles.html' %}
+  </head>
+  <body class="bg-gray-50 overflow-x-hidden">
+    <!-- Google Tag Manager (noscript) -->
+    {% if seo_settings and seo_settings.google_tag_manager_id %}
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id={{ seo_settings.google_tag_manager_id }}"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    {% endif %} {% include 'includes/topbar.html' %} {% include 'includes/header.html' %} {% include 'includes/navbar.html' %}
+
+    <!-- Breadcrumb Section -->
+    {% block breadcrumb %}{% endblock %}
+
+    <main>{% block content %} {% endblock %}</main>
+
+    {% include 'includes/footer.html' %} {% include 'includes/modals.html' %}
+    {%include 'includes/floating_buttons.html' %} {% include 'includes/scripts.html' %} {% block extra_js %}{% endblock %}
+  </body>
+</html>

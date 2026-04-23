@@ -1,0 +1,95 @@
+<!-- Top Bar -->
+{% load multilingual_tags %} {% load translation_tags %}
+<div
+  class="hidden md:block bg-white border-b border-gray-200 py-3 md:py-2 relative z-50"
+>
+  <div class="container mx-auto px-4">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center md:items-center gap-3 md:gap-0"
+    >
+      <!-- Sol tərəf - Əlaqə məlumatları (telefon, email) -->
+      <div
+        class="flex items-center justify-center md:justify-start w-full md:w-auto space-x-6"
+      >
+        {% if site_settings.phone_primary %}
+        <a
+          href="tel:{{ site_settings.phone_primary }}"
+          class="flex items-center space-x-2 text-gray-800 hover:text-primary-700 transition font-semibold"
+          aria-label="Telefon: {{ site_settings.phone_primary }}"
+        >
+          <i
+            class="fas fa-phone text-primary-700 text-base"
+            aria-hidden="true"
+          ></i>
+          <span class="text-sm md:text-sm font-bold"
+            >{{ site_settings.phone_primary }}</span
+          >
+        </a>
+        {% endif %} {% if site_settings.phone_secondary %}
+        <a
+          href="tel:{{ site_settings.phone_secondary }}"
+          class="flex items-center space-x-2 text-gray-800 hover:text-primary-700 transition font-semibold"
+          aria-label="Telefon: {{ site_settings.phone_secondary }}"
+        >
+          <i
+            class="fas fa-phone text-primary-700 text-base"
+            aria-hidden="true"
+          ></i>
+          <span class="text-sm md:text-sm font-bold"
+            >{{ site_settings.phone_secondary }}</span
+          >
+        </a>
+        {% endif %} {% if site_settings.email_primary %}
+        <a
+          href="mailto:{{ site_settings.email_primary }}"
+          class="flex items-center space-x-2 text-gray-800 hover:text-primary-700 transition font-semibold"
+          aria-label="Email: {{ site_settings.email_primary }}"
+        >
+          <i
+            class="fas fa-envelope text-primary-700 text-base"
+            aria-hidden="true"
+          ></i>
+          <span class="text-sm md:text-sm font-bold break-all"
+            >{{ site_settings.email_primary }}</span
+          >
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Sağ tərəf - Menyular (FAQ, Abunə ol, Əlaqə, Valyuta konvertoru) -->
+      <div
+        class="flex items-center justify-center md:justify-end w-full md:w-auto space-x-6"
+      >
+        <a
+          href="{% url 'home:faq' %}"
+          class="text-gray-800 hover:text-primary-700 transition font-semibold text-sm uppercase"
+        >
+          {{ translations.nav_faq|default:"FAQ" }}
+        </a>
+
+        <a
+          href="{% url 'home:index' %}#newsletter"
+          class="text-gray-800 hover:text-primary-700 transition font-semibold text-sm uppercase"
+          onclick="scrollToNewsletter(event)"
+        >
+          {{ translations.topbar_subscribe|default:"ABUNƏ OL" }}
+        </a>
+
+        <a
+          href="{% url 'contact:index' %}"
+          class="text-gray-800 hover:text-primary-700 transition font-semibold text-sm uppercase"
+        >
+          {{ translations.nav_contact|default:"ƏLAQƏ" }}
+        </a>
+
+        <a
+          href="{% url 'core:currency_converter' %}"
+          class="text-gray-800 hover:text-primary-700 transition font-semibold text-sm uppercase flex items-center gap-1"
+        >
+          
+          💱{{ translations.topbar_currency|default:"VALYUTA" }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

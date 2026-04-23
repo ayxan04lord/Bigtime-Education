@@ -1,0 +1,221 @@
+{% extends "layouts/base.html" %} {% load static %} {% load multilingual_tags %} {% block title %}{{ country|localize:'name' }} - Tibbi Turizm - {{ block.super }}{% endblock %} {% block extra_css %}
+<style>
+  .country-slider {
+    position: relative;
+    width: 100%;
+    height: 500px;
+  }
+
+  .country-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .country-slider .slide.active {
+    opacity: 1;
+  }
+
+  .country-slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+{% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items %}
+
+<!-- Main Content Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div
+      class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto"
+    >
+      <!-- Left: Description -->
+      <div>
+        <div class="flex items-center space-x-4 mb-6">
+          {% if country.flag_emoji %}
+          <img
+            src="https://flagcdn.com/w80/{{ country.flag_emoji }}.png"
+            alt="{{ country|localize:'name' }}"
+            class="w-16 h-12 object-cover rounded shadow-lg"
+          />
+          {% endif %}
+          <h1 class="text-3xl md:text-4xl font-bold text-primary-700">
+            {{ country|localize:'name' }}
+          </h1>
+        </div>
+
+        <div class="prose prose-lg max-w-none text-gray-700">
+          {% if country_info %} {{ country_info.description_az|safe }} {% elif country.description_az %} {{ country.description_az|safe }} {% else %}
+          <p>
+            {{ country|localize:'name' }} tibbi turizm sahəsində yüksək
+            keyfiyyətli xidmətlər təklif edir.
+          </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Right: Image/Slider -->
+      <div class="relative">
+        {% if country_info.images.all %} {% if country_info.images.count == 1 %}
+        <!-- Tək şəkil -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <img
+            src="{{ country_info.images.first.image.url }}"
+            alt="{{ country|localize:'name' }}"
+            class="w-full h-[500px] object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent"
+          ></div>
+        </div>
+        {% else %}
+        <!-- Slider -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <div class="country-slider" id="countrySlider">
+            {% for image in country_info.images.all %}
+            <div class="slide {% if forloop.first %}active{% endif %}">
+              <img
+                src="{{ image.image.url }}"
+                alt="{{ country|localize:'name' }}"
+              />
+            </div>
+            {% endfor %}
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent pointer-events-none"
+          ></div>
+        </div>
+        {% endif %} {% else %}
+        <!-- Default şəkil -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <div
+            class="w-full h-[500px] bg-gradient-to-br from-primary-600 to-accent-500 flex items-center justify-center"
+          >
+            {% if country.flag_emoji %}
+            <img
+              src="https://flagcdn.com/w320/{{ country.flag_emoji }}.png"
+              alt="{{ country|localize:'name' }}"
+              class="w-64 h-48 object-cover rounded-lg shadow-2xl opacity-80"
+            />
+            {% endif %}
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent"
+          ></div>
+        </div>
+        {% endif %}
+        <div
+          class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent-500 rounded-full opacity-20 blur-2xl"
+        ></div>
+        <div
+          class="absolute -top-6 -left-6 w-32 h-32 bg-primary-500 rounded-full opacity-20 blur-2xl"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hospitals Section -->
+{% if hospitals %}
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-primary-700 mb-8 text-center">
+        <i class="fas fa-hospital mr-3"></i>
+        Xəstəxanalar
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {% for hospital in hospitals %}
+        <div
+          class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300"
+        >
+          <div class="relative h-48 overflow-hidden">
+            <img
+              src="{{ hospital.image.url }}"
+              alt="{{ hospital|localize:'name' }}"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-primary-700 mb-3">
+              {{ hospital|localize:'name' }}
+            </h3>
+            {% if hospital.address %}
+            <div class="flex items-start text-gray-600 mb-2">
+              <i class="fas fa-map-marker-alt mt-1 mr-2"></i>
+              <span>{{ hospital.address }}</span>
+            </div>
+            {% endif %} {% if hospital.phone %}
+            <div class="flex items-center text-gray-600 mb-2">
+              <i class="fas fa-phone mr-2"></i>
+              <a href="tel:{{ hospital.phone }}" class="hover:text-accent-500"
+                >{{ hospital.phone }}</a
+              >
+            </div>
+            {% endif %} {% if hospital.email %}
+            <div class="flex items-center text-gray-600 mb-2">
+              <i class="fas fa-envelope mr-2"></i>
+              <a
+                href="mailto:{{ hospital.email }}"
+                class="hover:text-accent-500"
+                >{{ hospital.email }}</a
+              >
+            </div>
+            {% endif %} {% if hospital.website %}
+            <div class="flex items-center text-gray-600 mb-4">
+              <i class="fas fa-globe mr-2"></i>
+              <a
+                href="{{ hospital.website }}"
+                target="_blank"
+                class="hover:text-accent-500"
+                >Vebsayt</a
+              >
+            </div>
+            {% endif %}
+            <a
+              href="{{ hospital.get_absolute_url }}"
+              class="inline-block w-full text-center bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition"
+            >
+              Ətraflı
+              <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+{% endblock %} {% block extra_js %}
+<script>
+  // Slider funksiyası
+  {% if country_info.images.count > 1 %}
+  document.addEventListener('DOMContentLoaded', function() {
+      const slider = document.getElementById('countrySlider');
+      if (slider) {
+          const slides = slider.querySelectorAll('.slide');
+          let currentSlide = 0;
+
+          function nextSlide() {
+              slides[currentSlide].classList.remove('active');
+              currentSlide = (currentSlide + 1) % slides.length;
+              slides[currentSlide].classList.add('active');
+          }
+
+          // Hər 4 saniyədə bir dəyişsin
+          setInterval(nextSlide, 4000);
+      }
+  });
+  {% endif %}
+</script>
+{% endblock %}

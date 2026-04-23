@@ -1,0 +1,298 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load translation_tags %}
+{% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block meta_description %}{{ meta_description }}{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+{% include 'includes/breadcrumb.html' %}
+
+<article class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Article Header -->
+    <div class="max-w-4xl mx-auto mb-12">
+      <!-- Featured Image -->
+      {% if news.image %}
+      <div
+        class="aspect-[16/9] relative overflow-hidden rounded-2xl mb-8 shadow-2xl"
+      >
+        <img
+          src="{{ news.image.url }}"
+          alt="{{ news_title }}"
+          class="w-full h-full object-cover"
+        />
+        <!-- Overlay with gradient -->
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+        ></div>
+
+        <!-- Featured badge -->
+        {% if news.is_featured %}
+        <div
+          class="absolute top-6 right-6 bg-accent-500 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg"
+        >
+          <i class="fas fa-star mr-2"></i>
+          {% trans 'featured_news' %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Article Meta -->
+      <div class="flex flex-wrap items-center gap-4 text-gray-600 mb-6">
+        <div class="flex items-center">
+          <i class="fas fa-calendar text-primary-500 mr-2"></i>
+          <span
+            >{% trans 'news_published_on' %}: {{ news.published_date|date:"d F Y" }}</span
+          >
+          {% if news.published_time %}
+          <span class="ml-1">{{ news.published_time|time:"H:i" }}</span>
+          {% endif %}
+        </div>
+        
+        
+        
+      </div>
+
+      <!-- Article Title -->
+      <h1
+        class="text-4xl md:text-5xl font-bold text-primary-900 mb-6 leading-tight"
+      >
+        {{ news_title }}
+      </h1>
+
+      <!-- Article Description -->
+      {% if news_description %}
+      <div
+        class="text-xl text-gray-700 leading-relaxed mb-8 p-6 bg-gray-50 rounded-xl border-l-4 border-primary-500"
+      >
+        {{ news_description|safe }}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Article Content -->
+    <div class="max-w-4xl mx-auto">
+      <div class="prose prose-lg max-w-none">
+        {% if news_content %} {{ news_content|safe }} {% else %}
+        <div class="bg-gray-50 rounded-xl p-8 text-center">
+          <i class="fas fa-info-circle text-gray-400 text-4xl mb-4"></i>
+          <h3 class="text-lg font-semibold text-gray-600 mb-2">
+            {% trans 'content_preparing' %}
+          </h3>
+          <p class="text-gray-500">{% trans 'news_content_coming_soon' %}</p>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Article Footer -->
+      <div class="mt-12 pt-8 border-t border-gray-200">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- Share buttons -->
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-600 font-semibold"
+              >{% trans 'news_share' %}:</span
+            >
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+              title="Facebook-da paylaş"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ news_title }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-sky-500 text-white rounded-full hover:bg-sky-600 transition-colors"
+              title="Twitter-də paylaş"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-blue-700 text-white rounded-full hover:bg-blue-800 transition-colors"
+              title="LinkedIn-də paylaş"
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a
+              href="https://wa.me/?text={{ news_title }} {{ request.build_absolute_uri }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors"
+              title="WhatsApp-da paylaş"
+            >
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <!-- Back to news -->
+          <a
+            href="{% if news_type == 'bigtime' %}{% url 'news:bigtime_news' %}{% elif news_type == 'partners' %}{% url 'news:partners_news' %}{% else %}{% url 'news:azerbaijan_education_news' %}{% endif %}"
+            class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors"
+          >
+            <i class="fas fa-arrow-left mr-2"></i>
+            {% trans 'news_back_to_list' %}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related News -->
+    {% if related_news %}
+    <div class="max-w-6xl mx-auto mt-16">
+      <h2 class="text-3xl font-bold text-primary-900 mb-8 text-center">
+        {% trans 'news_related' %}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {% for related in related_news %}
+        <article
+          class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100"
+        >
+          <!-- Related News Image -->
+          <div class="aspect-[16/10] relative overflow-hidden">
+            {% if related.image %}
+            <img
+              src="{{ related.image.url }}"
+              alt="{{ related.get_title }}"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            />
+            {% else %}
+            <div
+              class="w-full h-full bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center"
+            >
+              <i class="fas fa-newspaper text-primary-400 text-4xl"></i>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Related News Content -->
+          <div class="p-4">
+            <div class="text-sm text-gray-500 mb-2">
+              {{ related.published_date|date:"d.m.Y" }}
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2">
+              {{ related.get_title }}
+            </h3>
+            <a
+              href="{{ related.get_absolute_url }}"
+              class="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium text-sm"
+            >
+              {% trans 'news_read_more' %}
+              <i class="fas fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Contact CTA -->
+    <div class="max-w-4xl mx-auto mt-16">
+      <div
+        class="bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl p-8 text-white text-center shadow-2xl"
+      >
+        <div class="max-w-2xl mx-auto">
+          <i class="fas fa-headset text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-4">{% trans 'have_question' %}</h3>
+          <p class="text-accent-100 mb-6">
+            {% if news_type == 'bigtime' %} {% trans 'bigtime_contact_description' %} {% elif news_type == 'partners' %}
+            {% trans 'partners_contact_description' %} {% else %} {% trans 'education_contact_description' %} {% endif %}
+          </p>
+          <button
+            onclick="openApplyModal()"
+            class="bg-white text-accent-600 font-bold px-8 py-3 rounded-lg hover:bg-accent-50 transition-colors"
+          >
+            <i class="fas fa-phone mr-2"></i>
+            {% trans 'contact_us' %}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+{% endblock %} {% block extra_css %}
+<style>
+  .prose {
+    color: #374151;
+    line-height: 1.8;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    color: #1f2937;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose h2 {
+    font-size: 1.75rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+  }
+
+  .prose h3 {
+    font-size: 1.5rem;
+    color: #2563eb;
+  }
+
+  .prose h4 {
+    font-size: 1.25rem;
+  }
+
+  .prose p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin-bottom: 1.5rem;
+    padding-left: 2rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.75rem;
+  }
+
+  .prose strong {
+    color: #1f2937;
+    font-weight: 600;
+  }
+
+  .prose blockquote {
+    border-left: 4px solid #2563eb;
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: #4b5563;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .prose img {
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    margin: 2rem 0;
+  }
+
+  .prose a {
+    color: #2563eb;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  .prose a:hover {
+    color: #1d4ed8;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
+{% endblock %}

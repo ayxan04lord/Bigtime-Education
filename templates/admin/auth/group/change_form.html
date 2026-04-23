@@ -1,0 +1,351 @@
+{% extends "admin/change_form.html" %} {% load i18n admin_urls static %} {% block extrahead %} {{ block.super }}
+<style>
+  .permission-management-section {
+    margin-top: 30px;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .permission-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px 20px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .permission-content {
+    padding: 20px;
+  }
+
+  .permission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .app-section {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+
+  .app-title {
+    background: linear-gradient(135deg, #4299e1 0%, #667eea 100%);
+    color: white;
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .app-title:hover {
+    background: linear-gradient(135deg, #3182ce 0%, #5a67d8 100%);
+  }
+
+  .app-title::after {
+    content: "👆 Hamısını seç";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    opacity: 0.8;
+  }
+
+  .model-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9ecef;
+    background: white;
+  }
+
+  .model-section:last-child {
+    border-bottom: none;
+  }
+
+  .model-title {
+    color: #495057;
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .permission-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .permission-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.2s ease;
+  }
+
+  .permission-item:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+  }
+
+  .permission-item input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .permission-type {
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: white;
+    font-size: 9px;
+    text-transform: uppercase;
+  }
+
+  .permission-add {
+    background: #28a745;
+  }
+  .permission-change {
+    background: #ffc107;
+    color: #000;
+  }
+  .permission-delete {
+    background: #dc3545;
+  }
+  .permission-view {
+    background: #17a2b8;
+  }
+
+  .permission-name {
+    font-size: 10px;
+    color: #6c757d;
+  }
+
+  .quick-actions {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .quick-btn {
+    padding: 6px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: #f8f9fa;
+    color: #495057;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .quick-btn:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+  }
+
+  .alert-info {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+</style>
+{% endblock %} {% block after_field_sets %} {{ block.super }} {% if original %}
+<div class="permission-management-section">
+  <h3 class="permission-header">
+    🔐 Permission İdarəetməsi - {{ original.name }}
+  </h3>
+  <div class="permission-content">
+    <div class="alert-info">
+      <strong>💡 Məsləhət:</strong> App başlığına klik edərək həmin app-ın bütün
+      permissionlarını seçə/ləğv edə bilərsiniz. Dəyişiklikləri saxlamaq üçün
+      səhifənin aşağısındakı "Saxla" düyməsini basın.
+    </div>
+
+    <div class="quick-actions">
+      <button type="button" class="quick-btn" onclick="selectAllPermissions()">
+        ✅ Hamısını Seç
+      </button>
+      <button
+        type="button"
+        class="quick-btn"
+        onclick="deselectAllPermissions()"
+      >
+        ❌ Hamısını Ləğv Et
+      </button>
+      <button
+        type="button"
+        class="quick-btn"
+        onclick="selectContentPermissions()"
+      >
+        📝 Kontent Permissionları
+      </button>
+      <button
+        type="button"
+        class="quick-btn"
+        onclick="selectViewOnlyPermissions()"
+      >
+        👁️ Yalnız Görüntüləmə
+      </button>
+    </div>
+
+    <div class="permission-grid" id="permission-grid">
+      <!-- Permissions will be loaded here via JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // Permission data will be injected here
+  const PERMISSION_DATA = {{ permission_data|safe }};
+  const GROUP_PERMISSIONS = {{ group_permissions|safe }};
+
+  function loadPermissions() {
+      const grid = document.getElementById('permission-grid');
+      if (!grid || !PERMISSION_DATA) return;
+
+      grid.innerHTML = '';
+
+      Object.keys(PERMISSION_DATA).forEach(appName => {
+          const appSection = document.createElement('div');
+          appSection.className = 'app-section';
+
+          const appTitle = document.createElement('h3');
+          appTitle.className = 'app-title';
+          appTitle.textContent = appName.charAt(0).toUpperCase() + appName.slice(1);
+          appTitle.onclick = () => toggleAppPermissions(appName);
+          appSection.appendChild(appTitle);
+
+          Object.keys(PERMISSION_DATA[appName]).forEach(modelName => {
+              const modelSection = document.createElement('div');
+              modelSection.className = 'model-section';
+
+              const modelTitle = document.createElement('h4');
+              modelTitle.className = 'model-title';
+              modelTitle.textContent = modelName;
+              modelSection.appendChild(modelTitle);
+
+              const checkboxContainer = document.createElement('div');
+              checkboxContainer.className = 'permission-checkboxes';
+
+              PERMISSION_DATA[appName][modelName].forEach(permission => {
+                  const label = document.createElement('label');
+                  label.className = 'permission-item';
+
+                  const checkbox = document.createElement('input');
+                  checkbox.type = 'checkbox';
+                  checkbox.name = 'permissions';
+                  checkbox.value = permission.id;
+
+                  // Check if permission is already assigned
+                  if (GROUP_PERMISSIONS.includes(permission.id)) {
+                      checkbox.checked = true;
+                  }
+
+                  const typeSpan = document.createElement('span');
+                  typeSpan.className = `permission-type permission-${permission.type}`;
+                  typeSpan.textContent = permission.type.toUpperCase();
+
+                  const nameSpan = document.createElement('span');
+                  nameSpan.className = 'permission-name';
+                  nameSpan.textContent = permission.name.length > 25 ?
+                      permission.name.substring(0, 25) + '...' : permission.name;
+
+                  label.appendChild(checkbox);
+                  label.appendChild(typeSpan);
+                  label.appendChild(nameSpan);
+                  checkboxContainer.appendChild(label);
+              });
+
+              modelSection.appendChild(checkboxContainer);
+              appSection.appendChild(modelSection);
+          });
+
+          grid.appendChild(appSection);
+      });
+  }
+
+  function toggleAppPermissions(appName) {
+      const appSection = document.querySelector(`[data-app="${appName}"]`) ||
+                       Array.from(document.querySelectorAll('.app-title'))
+                            .find(el => el.textContent.toLowerCase().includes(appName.toLowerCase()))
+                            ?.closest('.app-section');
+
+      if (!appSection) return;
+
+      const checkboxes = appSection.querySelectorAll('input[type="checkbox"]');
+      const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+
+      checkboxes.forEach(checkbox => {
+          checkbox.checked = !allChecked;
+      });
+  }
+
+  function selectAllPermissions() {
+      document.querySelectorAll('#permission-grid input[type="checkbox"]').forEach(cb => {
+          cb.checked = true;
+      });
+  }
+
+  function deselectAllPermissions() {
+      document.querySelectorAll('#permission-grid input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+      });
+  }
+
+  function selectContentPermissions() {
+      // Select permissions for content models
+      const contentApps = ['core', 'home', 'international_education', 'study_aze', 'news', 'visa_documents', 'work_abroad'];
+
+      document.querySelectorAll('#permission-grid input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+      });
+
+      contentApps.forEach(appName => {
+          const appSection = Array.from(document.querySelectorAll('.app-title'))
+                                .find(el => el.textContent.toLowerCase().includes(appName))
+                                ?.closest('.app-section');
+
+          if (appSection) {
+              appSection.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                  cb.checked = true;
+              });
+          }
+      });
+  }
+
+  function selectViewOnlyPermissions() {
+      document.querySelectorAll('#permission-grid input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+      });
+
+      document.querySelectorAll('#permission-grid .permission-view').forEach(span => {
+          const checkbox = span.closest('.permission-item').querySelector('input[type="checkbox"]');
+          if (checkbox) checkbox.checked = true;
+      });
+  }
+
+  // Load permissions when page is ready
+  document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(loadPermissions, 100);
+  });
+</script>
+{% endif %} {% endblock %}

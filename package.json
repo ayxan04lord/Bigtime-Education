@@ -1,0 +1,16 @@
+{
+  "name": "bigtime-education",
+  "version": "1.0.0",
+  "description": "BIG TIME Education Django Project",
+  "scripts": {
+    "tailwind:watch": "npx tailwindcss -i styles.css -o static/css/styles.css --minify --watch",
+    "tailwind:build": "npx tailwindcss -i styles.css -o static/css/styles.css --minify",
+    "admin:watch": "npx tailwindcss -i admin-custom.css -o static/css/admin-custom.css --minify --watch",
+    "admin:build": "npx tailwindcss -i admin-custom.css -o static/css/admin-custom.css --minify"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {}
+}

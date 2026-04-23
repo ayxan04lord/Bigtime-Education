@@ -1,0 +1,48 @@
+<!-- Private Universities Section -->
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+        {% trans 'private_universities_title_1' %}
+        <span class="text-accent-500"
+          >{% trans 'private_universities_title_2' %}</span
+        >
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {% trans 'private_universities_description' %}
+      </p>
+    </div>
+
+    <!-- Universities Grid -->
+    <div class="rounded-2xl p-8">
+      {% if private_universities %}
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for university in private_universities %}
+        <div class="bg-white p-6 rounded-xl shadow-sm hover-lift">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+              <div
+                class="w-12 h-12 bg-primary-700 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-graduation-cap text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-primary-700">
+                  {{ university|get_field_by_language:'name' }}
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <!-- Fallback content if no universities -->
+      <div class="text-center text-gray-600">
+        <p class="text-xl">{% trans 'private_universities_loading' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

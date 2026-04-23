@@ -1,0 +1,46 @@
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="py-20 bg-gray-50 animate-on-scroll" style="padding-top:2rem;">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-primary-700 mb-4">
+          {{ translations.faq_title|default:"Tez-tez verilən" }}
+          <span class="text-accent-500"
+            >{{ translations.word_questions|default:"suallar" }}</span
+          >
+        </h2>
+      </div>
+
+      {% if faqs %}
+      <div class="space-y-6">
+        {% for faq in faqs %}
+        <details
+          class="bg-white rounded-xl shadow-sm p-6 hover-lift"
+          ontoggle="toggleHomeFAQIcon(this)"
+        >
+          <summary
+            class="font-bold text-primary-700 cursor-pointer text-lg flex justify-between items-center"
+          >
+            <span>{{ faq|get_field_by_language:'question' }}</span>
+            <i
+              class="fas fa-chevron-down text-accent-500 transition"
+              aria-hidden="true"
+            ></i>
+          </summary>
+          <p class="mt-4 text-gray-600 leading-relaxed">
+            {{ faq|get_field_by_language:'answer' }}
+          </p>
+        </details>
+        {% endfor %}
+      </div>
+      {% else %}
+      <!-- Fallback content if no FAQs -->
+      <div class="text-center text-gray-600">
+        <p class="text-xl">
+          {{ translations.content_coming_soon|default:"FAQ-lar yüklənir..." }}
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

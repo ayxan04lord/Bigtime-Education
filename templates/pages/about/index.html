@@ -1,0 +1,8 @@
+{% extends 'layouts/base.html' %} {% load static %} {% block title%}{{page_title }} - BIG TIME Education{% endblock %} {% block description %}{{meta_description }}{% endblock %} 
+{% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} 
+{% block content %} 
+{% include 'pages/about/includes/about_us.html' %}
+ {% include 'pages/about/includes/testimonials.html' %} 
+ {% include 'pages/about/includes/success_stories.html' %} 
+ {% include 'pages/about/includes/partners.html' %} 
+ {% endblock %}

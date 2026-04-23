@@ -1,0 +1,128 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% load translation_tags %} {% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="flex items-center justify-center mb-6">
+        {% if country.flag_emoji %}
+        <img
+          src="https://flagcdn.com/64x48/{{ country.flag_emoji }}.png"
+          alt="{{ country|get_field_by_language:'name' }}"
+          class="w-16 h-12 object-cover rounded shadow-lg mr-4"
+        />
+        {% endif %}
+        <h1 class="text-4xl md:text-5xl font-bold text-primary-900">
+          {{ visa_info|get_field_by_language:"title" }}
+        </h1>
+      </div>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {{ country|get_field_by_language:"name" }} {% trans 'visa_info_description' %}
+      </p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+      <!-- Left Column - Content -->
+      <div class="space-y-8">
+        <div class="prose prose-lg max-w-none">
+          {% if visa_info.content_az or visa_info.content_en or visa_info.content_ru %} {{visa_info|get_field_by_language:"content"|safe }} {% else %}
+          <div class="bg-gray-50 rounded-xl p-8 text-center">
+            <i class="fas fa-info-circle text-gray-400 text-4xl mb-4"></i>
+            <h3 class="text-lg font-semibold text-gray-600 mb-2">
+              {% trans 'visa_info_preparing' %}
+            </h3>
+            <p class="text-gray-500">
+              {{ country|get_field_by_language:"name" }} {% trans 'visa_info_coming_soon' %}
+            </p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Right Column - Visa Image -->
+      <div class="space-y-8">
+        <div class="sticky top-8">
+          {% if visa_info.visa_image %}
+          <div
+            class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100"
+          >
+            <div class="aspect-[4/3] relative">
+              <img
+                src="{{ visa_info.visa_image.url }}"
+                alt="{{ country|get_field_by_language:'name' }} {% trans 'visa_sample' %}"
+                class="w-full h-full object-cover"
+              />
+              <!-- Overlay with country info -->
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6"
+              >
+                <h3 class="text-white font-bold text-xl mb-1">
+                  {{ country|get_field_by_language:"name" }}
+                </h3>
+                <p class="text-white/80 text-sm">{% trans 'visa_sample' %}</p>
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <div
+            class="bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl shadow-2xl overflow-hidden border border-gray-100"
+          >
+            <div class="aspect-[4/3] flex items-center justify-center">
+              <div class="text-center">
+                <i class="fas fa-passport text-primary-400 text-8xl mb-6"></i>
+                <h3 class="text-primary-700 font-bold text-xl mb-2">
+                  {{ country|get_field_by_language:"name" }}
+                </h3>
+                <p class="text-primary-600">{% trans 'visa_form' %}</p>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Quick Contact Card -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_css %}
+<style>
+  .prose {
+    color: #374151;
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    color: #1f2937;
+    font-weight: 700;
+  }
+  .prose h2 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .prose h3 {
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+  .prose ul,
+  .prose ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose strong {
+    color: #1f2937;
+    font-weight: 600;
+  }
+</style>
+{% endblock %}

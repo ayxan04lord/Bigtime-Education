@@ -1,0 +1,214 @@
+<!-- Application Form Section -->
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="py-20 bg-gray relative overflow-hidden">
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+        {{ translations.education_start|default:"Təhsilə" }}
+        <span class="text-accent-500"
+          >{{ translations.word_start|default:"başla" }}</span
+        >
+      </h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        {{ translations.application_desc|default:"Müraciət et və biz sənə uyğun proqramı seçməkdə kömək edək" }}
+      </p>
+    </div>
+
+    <!-- Application Form -->
+    <div class="max-w-6xl mx-auto">
+      <form
+        id="applicationForm"
+        class="rounded-2xl p-8 shadow-lg border border-gray-200 relative overflow-hidden"
+        style="
+          background: linear-gradient(
+            135deg,
+            #fef3c7 0%,
+            #fde68a 25%,
+            #fcd34d 50%,
+            #fbbf24 75%,
+            #f59e0b 100%
+          );
+        "
+      >
+        <div class="grid md:grid-cols-5 gap-6 items-end">
+          <!-- Ad -->
+          <div>
+            <label
+              for="fullname"
+              class="block text-sm font-semibold mb-2"
+            >
+              {{ translations.form_fullname|default:"Ad Soyad" }}
+            </label>
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              required
+              placeholder="{{ translations.form_fullname_placeholder|default:'Ad və soyadınızı daxil edin' }}"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
+            />
+          </div>
+
+          <!-- Telefon -->
+          <div>
+            <label
+              for="phone"
+              class="block text-sm font-semibold mb-2"
+            >
+              {{ translations.form_phone|default:"Telefon nömrəsi" }}
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <img
+                  src="https://flagcdn.com/w20/az.png"
+                  alt="AZ"
+                  class="w-5 h-3 object-cover rounded-sm"
+                />
+                <span class="ml-2 text-gray-600">+994</span>
+              </div>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                placeholder="(50) XXX XX XX"
+                class="w-full pl-20 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
+              />
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-semibold mb-2"
+            >
+              {{ translations.form_email|default:"E-mail" }}
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="example@linguatrip.com"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
+            />
+          </div>
+
+          <!-- Checkbox -->
+          <div class="flex items-start space-x-2">
+            <input
+              type="checkbox"
+              id="agreement"
+              name="agreement"
+              required
+              class="mt-1 w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500 flex-shrink-0"
+            />
+            <label for="agreement" class="text-xs text-white/90 leading-tight">
+              {{ translations.form_privacy_agree|default:"Düyməni sıxmaqla şəxsi məlumatlarınızın istifadəsinə razılıq verirsiniz." }}
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <div>
+            <button
+              type="submit"
+              class="bg-white hover:bg-gray-100 text-primary-700 font-bold px-6 py-3 rounded-lg transition hover-scale flex items-center justify-center space-x-2 whitespace-nowrap w-full shadow-lg"
+            >
+              <span
+                >{{ translations.btn_send_application|default:"Müraciət göndər" }}</span
+              >
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="formMessages" class="max-w-6xl mx-auto mt-6 hidden">
+      <div
+        id="successMessage"
+        class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg hidden"
+      >
+        <div class="flex items-center">
+          <i class="fas fa-check-circle mr-2"></i>
+          <span
+            >{{ translations.success_application_sent|default:"Müraciətiniz
+            uğurla göndərildi! Tezliklə sizinlə əlaqə saxlayacağıq." }}</span
+          >
+        </div>
+      </div>
+      <div
+        id="errorMessage"
+        class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg hidden"
+      >
+        <div class="flex items-center">
+          <i class="fas fa-exclamation-circle mr-2"></i>
+          <span id="errorText"
+            >{{ translations.error_general|default:"Xəta baş verdi. Zəhmət
+            olmasa yenidən cəhd edin." }}</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document
+    .getElementById("applicationForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const submitButton = this.querySelector('button[type="submit"]');
+      const originalText = submitButton.innerHTML;
+
+      // Loading state
+      submitButton.innerHTML =
+        '<i class="fas fa-spinner fa-spin mr-2"></i>{{ translations.word_sending|default:"Göndərilir" }}...';
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch('{% url "contact:submit_application" %}', {
+          method: "POST",
+          body: formData,
+          headers: {
+            "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]")
+              .value,
+          },
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Show success message
+          document.getElementById("formMessages").classList.remove("hidden");
+          document.getElementById("successMessage").classList.remove("hidden");
+          document.getElementById("errorMessage").classList.add("hidden");
+
+          // Reset form
+          this.reset();
+        } else {
+          // Show error message
+          document.getElementById("formMessages").classList.remove("hidden");
+          document.getElementById("errorMessage").classList.remove("hidden");
+          document.getElementById("successMessage").classList.add("hidden");
+          document.getElementById("errorText").textContent =
+            data.message || "Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.";
+        }
+      } catch (error) {
+        // Show error message
+        document.getElementById("formMessages").classList.remove("hidden");
+        document.getElementById("errorMessage").classList.remove("hidden");
+        document.getElementById("successMessage").classList.add("hidden");
+        document.getElementById("errorText").textContent =
+          "Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.";
+      }
+
+      // Reset button
+      submitButton.innerHTML = originalText;
+      submitButton.disabled = false;
+    });
+</script>

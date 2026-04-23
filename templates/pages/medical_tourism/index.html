@@ -1,0 +1,209 @@
+{% extends "layouts/base.html" %} {% load static %} {% load multilingual_tags %} {% block title %}Tibbi Turizm - {{ block.super }}{% endblock %} {% block extra_css %}
+<style>
+  .medical-slider {
+    position: relative;
+    width: 100%;
+    height: 500px;
+  }
+
+  .medical-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .medical-slider .slide.active {
+    opacity: 1;
+  }
+
+  .medical-slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+{% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title="Tibbi Turizm" %}
+
+<!-- Main Content Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div
+      class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto"
+    >
+      <!-- Left: Description -->
+      <div>
+        {% if main_info %}
+        <div class="prose prose-lg max-w-none text-gray-700">
+          {{ main_info.description_az|safe }}
+        </div>
+        {% else %}
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-700 mb-6">
+          <i class="fas fa-heartbeat mr-3 text-accent-500"></i>
+          Yüksək Keyfiyyətli Tibbi Xidmətlər
+        </h2>
+        <div class="prose prose-lg max-w-none text-gray-700 space-y-4">
+          <p>
+            Tibbi turizm, müalicə və ya cərrahiyyə əməliyyatı üçün başqa ölkəyə
+            səyahət etməkdir. Bu, daha əlverişli qiymətlər, yüksək keyfiyyətli
+            xidmətlər və ya öz ölkənizdə mövcud olmayan müalicə üsullarına
+            çatmaq üçün edilir.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Right: Image/Slider -->
+      <div class="relative">
+        {% if main_info.images.all %} {% if main_info.images.count == 1 %}
+        <!-- Tək şəkil -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <img
+            src="{{ main_info.images.first.image.url }}"
+            alt="Tibbi Turizm"
+            class="w-full h-[500px] object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent"
+          ></div>
+        </div>
+        {% else %}
+        <!-- Slider -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <div class="medical-slider" id="medicalSlider">
+            {% for image in main_info.images.all %}
+            <div class="slide {% if forloop.first %}active{% endif %}">
+              <img src="{{ image.image.url }}" alt="Tibbi Turizm" />
+            </div>
+            {% endfor %}
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent pointer-events-none"
+          ></div>
+        </div>
+        {% endif %} {% else %}
+        <!-- Default şəkil -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <img
+            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800"
+            alt="Tibbi Turizm"
+            class="w-full h-[500px] object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent"
+          ></div>
+        </div>
+        {% endif %}
+        <div
+          class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent-500 rounded-full opacity-20 blur-2xl"
+        ></div>
+        <div
+          class="absolute -top-6 -left-6 w-32 h-32 bg-primary-500 rounded-full opacity-20 blur-2xl"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Countries Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-700 mb-4">
+        <i class="fas fa-globe mr-3"></i>
+        Ölkələr
+      </h2>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+        Tibbi turizm üçün ən yaxşı ölkələr
+      </p>
+    </div>
+
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+    >
+      {% for country in countries %}
+      <a
+        href="{% url 'medical_tourism:country_detail' country.slug_az %}"
+        class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <div class="relative h-48 overflow-hidden">
+          {% if country.medical_tourism_info.images.first %}
+          <img
+            src="{{ country.medical_tourism_info.images.first.image.url }}"
+            alt="{{ country|localize:'name' }}"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+          />
+          {% else %}
+          <div
+            class="w-full h-full bg-gradient-to-br from-primary-600 to-accent-500"
+          ></div>
+          {% endif %}
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"
+          ></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="flex items-center space-x-3">
+              {% if country.flag_emoji %}
+              <img
+                src="https://flagcdn.com/w40/{{ country.flag_emoji }}.png"
+                alt="{{ country|localize:'name' }}"
+                class="w-10 h-7 object-cover rounded shadow-lg"
+              />
+              {% endif %}
+              <h3 class="text-white font-bold text-lg">
+                {{ country|localize:'name' }}
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-accent-500 font-semibold text-sm">
+              Ətraflı məlumat
+            </span>
+            <i
+              class="fas fa-arrow-right text-accent-500 group-hover:translate-x-2 transition-transform"
+            ></i>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="col-span-4 text-center py-12">
+        <i class="fas fa-info-circle text-6xl text-gray-300 mb-4"></i>
+        <p class="text-gray-500 text-lg">Hələlik ölkə əlavə edilməyib</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+
+{% endblock %} {% block extra_js %}
+<script>
+  // Slider funksiyası
+  {% if main_info.images.count > 1 %}
+  document.addEventListener('DOMContentLoaded', function() {
+      const slider = document.getElementById('medicalSlider');
+      if (slider) {
+          const slides = slider.querySelectorAll('.slide');
+          let currentSlide = 0;
+
+          function nextSlide() {
+              slides[currentSlide].classList.remove('active');
+              currentSlide = (currentSlide + 1) % slides.length;
+              slides[currentSlide].classList.add('active');
+          }
+
+          // Hər 4 saniyədə bir dəyişsin
+          setInterval(nextSlide, 4000);
+      }
+  });
+  {% endif %}
+</script>
+{% endblock %}

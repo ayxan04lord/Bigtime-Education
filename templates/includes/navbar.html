@@ -1,0 +1,646 @@
+{% load translation_tags %} {% load multilingual_tags %}
+
+<!-- Navigation Bar -->
+<nav
+  class="bg-primary-700 shadow-md sticky top-0 z-40"
+  role="navigation"
+  aria-label="Main Navigation"
+>
+  <div class="container mx-auto px-4">
+    <ul class="hidden lg:flex justify-center items-center space-x-1">
+      <!-- 1. Ana Səhifə -->
+      <li>
+        <a
+          href="{% url 'home:index' %}"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm"
+        >
+          <span>{{ translations.nav_home|default:"Ana Səhifə" }}</span>
+        </a>
+      </li>
+
+      <!-- 2. Haqqımızda Dropdown -->
+      <li class="relative group">
+        <a
+          href="{% url 'home:about' %}"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm flex items-center space-x-1"
+          aria-haspopup="true"
+        >
+          <span>{{ translations.nav_haqqimizda|default:"Haqqımızda" }}</span>
+          <i class="fas fa-chevron-down text-xs" aria-hidden="true"></i>
+        </a>
+        <!-- Dropdown Menu -->
+        <div
+          class="absolute top-full left-0 mt-0 w-[350px] bg-white rounded-b-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"
+        >
+          <div class="p-4">
+            <a
+              href="{% url 'news:bigtime_news' %}"
+              class="block p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+            >
+              <i
+                class="fas fa-newspaper text-accent-500 text-lg"
+                aria-hidden="true"
+              ></i>
+              <span class="text-gray-800 font-medium"
+                >{{ translations.nav_bigtime_news|default:"Yeniliklər" }}</span
+              >
+            </a>
+            <a
+              href="{% url 'about:announcements' %}"
+              class="block p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+            >
+              <i
+                class="fas fa-bullhorn text-orange-500 text-lg"
+                aria-hidden="true"
+              ></i>
+              <span class="text-gray-800 font-medium"
+                >{{ translations.nav_announcements|default:"Anonslar" }}</span
+              >
+            </a>
+
+            <!-- Partnyorlar Alt Dropdown -->
+            <div class="relative group/partners">
+              <button
+                class="w-full p-3 hover:bg-gray-50 transition rounded-lg flex items-center justify-between group/item"
+              >
+                <div class="flex items-center space-x-3">
+                  <a
+                    href="{% url 'home:partners' %}"
+                    class="block hover:bg-gray-50 transition rounded-lg flex items-center space-x-3"
+                  >
+                    <i
+                      class="fas fa-handshake text-green-600 text-lg"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="text-gray-800 font-medium"
+                      >{{ translations.nav_partnerlar|default:"Partnyorlar"}}</span
+                    >
+                  </a>
+                </div>
+                <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+              </button>
+
+              <!-- Partners Submenu -->
+              <div
+                class="absolute left-full top-0 ml-2 w-[280px] bg-white rounded-lg shadow-2xl opacity-0 invisible group-hover/partners:opacity-100 group-hover/partners:visible transition-all duration-300 z-50"
+              >
+                <div class="p-4">
+                  <a
+                    href="{% url 'news:partners_news' %}"
+                    class="block p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3"
+                  >
+                    <i
+                      class="fas fa-newspaper text-red-600 text-lg"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="text-gray-800 font-medium"
+                      >{{ translations.nav_news|default:"Xəbərlər" }}</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 3. Tibbi Turizm -->
+
+      <!-- 4. Beynəlxalq Təhsil -->
+      <li class="relative group">
+        <a
+          href="#"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm flex items-center space-x-1"
+          aria-haspopup="true"
+        >
+          <span
+            >{{ translations.nav_international_education|default:"Beynəlxalq Təhsil" }}</span
+          >
+          <i class="fas fa-chevron-down text-xs" aria-hidden="true"></i>
+        </a>
+        <!-- Mega Dropdown Menu -->
+        <div
+          class="absolute top-full left-0 mt-0 w-[350px] md:w-[600px] bg-white rounded-b-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"
+        >
+          <div class="p-6">
+            <!-- Ausbildung -->
+            <div class="mb-6">
+              <a
+                href="{% url 'international_education:ausbildung_programs' %}"
+                class="block p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+              >
+                <i
+                  class="fas fa-graduation-cap text-green-600 text-lg"
+                  aria-hidden="true"
+                ></i>
+                <span class="text-gray-800 font-medium"
+                  >{{ translations.nav_ausbildung|default:"Ausbildung" }}</span
+                >
+              </a>
+            </div>
+
+            <!-- Ölkələr -->
+            <div>
+              <h4
+                class="text-lg font-bold text-primary-700 mb-4 border-b border-gray-200 pb-2 pl-3"
+              >
+                <i class="fas fa-globe mr-2"></i
+                >{{translations.nav_countries|default:"Ölkələr" }}
+              </h4>
+              <div class="grid grid-cols-2 gap-3">
+                {% for country in nav_countries %}
+                <a
+                  href="{% url 'international_education:country_detail' country.slug_az %}"
+                  class="p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+                >
+                  {% if country.flag_emoji %}
+                  <img
+                    src="https://flagcdn.com/w40/{{ country.flag_emoji }}.png"
+                    alt="{{ country|localize:'name' }} bayrağı"
+                    class="w-8 object-cover rounded-sm"
+                  />
+                  {% else %}
+                  <div
+                    class="w-8 h-6 bg-gray-200 rounded-sm flex items-center justify-center"
+                  >
+                    <i class="fas fa-flag text-gray-400 text-xs"></i>
+                  </div>
+                  {% endif %}
+                  <span class="text-gray-800 font-medium"
+                    >{{ country|localize:"name" }}</span
+                  >
+                </a>
+                {% empty %}
+                <div class="col-span-2 text-center text-gray-500 py-4">
+                  <i class="fas fa-info-circle mr-2"></i>
+                  Hələlik ölkə əlavə edilməyib
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <a
+          href="{% url 'medical_tourism:index' %}"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm"
+        >
+          <span
+            >{{ translations.nav_medical_tourism|default:"Tibbi Turizm" }}</span
+          >
+        </a>
+      </li>
+
+      <!-- 4. Xaricdə İş İmkanları -->
+      <li class="relative group">
+        <a
+          href="{% url 'work_abroad:index' %}"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm flex items-center space-x-1"
+          aria-haspopup="true"
+        >
+          <span>{{ translations.nav_work_abroad|default:"Xaricdə İş"}}</span>
+          <i class="fas fa-chevron-down text-xs" aria-hidden="true"></i>
+        </a>
+        <!-- Mega Dropdown Menu -->
+        <div
+          class="absolute top-full left-0 mt-0 w-[350px] md:w-[600px] bg-white rounded-b-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"
+        >
+          <div class="p-6">
+            <div>
+              <h4
+                class="text-lg font-bold text-primary-700 mb-4 border-b border-gray-200 pb-2"
+              >
+                <i class="fas fa-briefcase mr-2"></i
+                >{{translations.nav_countries|default:"Ölkələr" }}
+              </h4>
+              <div class="grid grid-cols-2 gap-3">
+                {% for country in nav_countries %}
+                <a
+                  href="{% url 'work_abroad:country_detail' country.slug_az %}"
+                  class="p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+                >
+                  {% if country.flag_emoji %}
+                  <img
+                    src="https://flagcdn.com/w40/{{ country.flag_emoji }}.png"
+                    alt="{{ country|localize:'name' }} bayrağı"
+                    class="w-8 object-cover rounded-sm"
+                  />
+                  {% else %}
+                  <div
+                    class="w-8 h-6 bg-gray-200 rounded-sm flex items-center justify-center"
+                  >
+                    <i class="fas fa-flag text-gray-400 text-xs"></i>
+                  </div>
+                  {% endif %}
+                  <span class="text-gray-800 font-medium"
+                    >{{ country|localize:"name" }}</span
+                  >
+                </a>
+                {% empty %}
+                <div class="col-span-2 text-center text-gray-500 py-4">
+                  <i class="fas fa-info-circle mr-2"></i>
+                  Hələlik ölkə əlavə edilməyib
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 6. Viza və Sənədləşmə -->
+      <li class="relative group">
+        <a
+          href="{% url 'visa_documents:index' %}"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm flex items-center space-x-1"
+          aria-haspopup="true"
+        >
+          <span>{{ translations.nav_visa|default:"Viza" }}</span>
+          <i class="fas fa-chevron-down text-xs" aria-hidden="true"></i>
+        </a>
+        <!-- Mega Dropdown Menu -->
+        <div
+          class="absolute top-full left-0 mt-0 w-[350px] md:w-[350px] bg-white rounded-b-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"
+        >
+          <div class="p-6">
+            <div>
+              <h4
+                class="text-lg font-bold text-primary-700 mb-4 border-b border-gray-200 pb-2"
+              >
+                <i class="fas fa-passport mr-2"></i
+                >{{translations.nav_countries|default:"Ölkələr" }}
+              </h4>
+              <div class="grid grid-cols-1 gap-3">
+                {% for country in nav_countries %} {% if country.visa_info %}
+                <a
+                  href="{% url 'visa_documents:detail' country.slug_az %}"
+                  class="p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-2 group/item"
+                >
+                  {% if country.flag_emoji %}
+                  <img
+                    src="https://flagcdn.com/w40/{{ country.flag_emoji }}.png"
+                    alt="{{ country|localize:'name' }} bayrağı"
+                    class="w-7 object-cover rounded-sm"
+                  />
+                  {% else %}
+                  <div
+                    class="w-7 h-5 bg-gray-200 rounded-sm flex items-center justify-center"
+                  >
+                    <i class="fas fa-flag text-gray-400 text-xs"></i>
+                  </div>
+                  {% endif %}
+                  <span class="text-gray-800 font-medium"
+                    >{{ country|localize:"name" }}
+                  </span>
+                </a>
+                {% endif %} {% empty %}
+                <div class="col-span-2 text-center text-gray-500 py-4">
+                  <i class="fas fa-info-circle mr-2"></i>
+                  Hələlik viza məlumatı əlavə edilməyib
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 7. Azərbaycanda Təhsil -->
+      <li class="relative group">
+        <a
+          href="{% url 'study_aze:universities' %}"
+          class="block px-6 py-4 text-white font-semibold hover:bg-primary-800 transition uppercase text-sm flex items-center space-x-1"
+          aria-haspopup="true"
+        >
+          <span
+            >{{ translations.nav_azerbaijan_education|default:"Azərbaycanda Təhsil" }}</span
+          >
+          <i class="fas fa-chevron-down text-xs" aria-hidden="true"></i>
+        </a>
+        <!-- Dropdown Menu -->
+        <div
+          class="absolute top-full left-0 mt-0 w-[350px] bg-white rounded-b-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"
+        >
+          <div class="p-4">
+            <a
+              href="{% url 'study_aze:universities' %}"
+              class="block p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+            >
+              <i
+                class="fas fa-university text-primary-700 text-lg"
+                aria-hidden="true"
+              ></i>
+              <span class="text-gray-800 font-medium"
+                >{{ translations.nav_universities|default:"Universitetlər" }}</span
+              >
+            </a>
+            <a
+              href="{% url 'news:azerbaijan_education_news' %}"
+              class="block p-3 hover:bg-gray-50 transition rounded-lg flex items-center space-x-3 group/item"
+            >
+              <i
+                class="fas fa-newspaper text-accent-500 text-lg"
+                aria-hidden="true"
+              ></i>
+              <span class="text-gray-800 font-medium"
+                >{{ translations.nav_innovations|default:"Yeniliklər" }}</span
+              >
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="hidden lg:hidden py-4 max-h-[80vh] overflow-y-auto"
+    >
+      <ul class="space-y-1">
+        <!-- 1. Ana Səhifə -->
+        <li>
+          <a
+            href="{% url 'home:index' %}"
+            onclick="toggleMobileMenu()"
+            class="block py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+            >{{ translations.nav_home|default:"Ana Səhifə" }}</a
+          >
+        </li>
+
+        <!-- 2. Haqqımızda -->
+        <li>
+          <a
+            href="{% url 'home:about' %}"
+            onclick="toggleMobileMenu()"
+            class="w-full flex items-center justify-between py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+          >
+            <span>{{ translations.nav_haqqimizda|default:"Haqqımızda" }}</span>
+            <i
+              id="aboutIcon"
+              class="fas fa-chevron-down text-xs transition-transform"
+              onclick="
+                event.preventDefault();
+                event.stopPropagation();
+                toggleMobileSubmenu('aboutSubmenu');
+              "
+            ></i>
+          </a>
+          <!-- Mobile Submenu -->
+          <ul id="aboutSubmenu" class="hidden mt-1 space-y-1 pl-4">
+            <li>
+              <a
+                href="{% url 'news:bigtime_news' %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition"
+                >{{ translations.nav_bigtime_news|default:"Yeniliklər" }}</a
+              >
+            </li>
+            <li class="text-gray-300 text-sm font-bold px-4 py-2 uppercase">
+              {{ translations.nav_partnerlar|default:"Partnyorlar" }}
+            </li>
+            <li>
+              <a
+                href="{% url 'home:partners' %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition pl-8"
+                >{{ translations.nav_partners|default:"Partnyorlar" }}</a
+              >
+            </li>
+            <li>
+              <a
+                href="{% url 'news:partners_news' %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition pl-8"
+                >{{ translations.nav_news|default:"Xəbərlər" }}</a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- 4. Beynəlxalq Təhsil -->
+        <li>
+          <button
+            onclick="toggleMobileSubmenu('internationalSubmenu')"
+            class="w-full flex items-center justify-between py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+          >
+            <span
+              >{{ translations.nav_international_education|default:"Beynəlxalq Təhsil" }}</span
+            >
+            <i
+              id="internationalIcon"
+              class="fas fa-chevron-down text-xs transition-transform"
+            ></i>
+          </button>
+          <!-- Mobile Submenu -->
+          <ul id="internationalSubmenu" class="hidden mt-1 space-y-1 pl-4">
+            <!-- Ausbildung -->
+            <li>
+              <a
+                href="{% url 'international_education:ausbildung_programs' %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition font-bold"
+                >{{ translations.nav_ausbildung|default:"Ausbildung" }}</a
+              >
+            </li>
+
+            <li class="text-gray-300 text-lg font-bold px-4 py-2 uppercase">
+              {{ translations.nav_countries|default:"Ölkələr" }}
+            </li>
+            {% for country in nav_countries %}
+            <li>
+              <a
+                href="{% url 'international_education:country_detail' country.slug_az %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition flex items-center space-x-2"
+              >
+                {% if country.flag_emoji %}
+                <img
+                  src="https://flagcdn.com/w20/{{ country.flag_emoji }}.png"
+                  alt="{{ country|localize:'name' }} bayrağı"
+                  class="w-4 h-3 object-cover rounded-sm"
+                />
+                {% else %}
+                <div
+                  class="w-4 h-3 bg-gray-400 rounded-sm flex items-center justify-center"
+                >
+                  <i class="fas fa-flag text-gray-600 text-xs"></i>
+                </div>
+                {% endif %}
+                <span>{{ country|localize:"name" }}</span>
+              </a>
+            </li>
+            {% empty %}
+            <li class="text-gray-400 text-sm px-4 py-2">
+              <i class="fas fa-info-circle mr-2"></i>
+              Hələlik ölkə əlavə edilməyib
+            </li>
+            {% endfor %}
+          </ul>
+        </li>
+
+        <li>
+          <a
+            href="{% url 'medical_tourism:index' %}"
+            onclick="toggleMobileMenu()"
+            class="block py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+            >{{ translations.nav_medical_tourism|default:"Tibbi Turizm" }}</a
+          >
+        </li>
+
+        <!-- 4. Xaricdə İş İmkanları -->
+        <li>
+          <a
+            href="{% url 'work_abroad:index' %}"
+            onclick="toggleMobileMenu()"
+            class="w-full flex items-center justify-between py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+          >
+            <span
+              >{{ translations.nav_work_abroad|default:"Xaricdə İş İmkanları" }}</span
+            >
+            <i
+              id="workAbroadIcon"
+              class="fas fa-chevron-down text-xs transition-transform"
+              onclick="
+                event.preventDefault();
+                event.stopPropagation();
+                toggleMobileSubmenu('workAbroadSubmenu');
+              "
+            ></i>
+          </a>
+          <!-- Mobile Submenu -->
+          <ul id="workAbroadSubmenu" class="hidden mt-1 space-y-1 pl-4">
+            <li class="text-gray-300 text-lg font-bold px-4 py-2 uppercase">
+              {{ translations.nav_countries|default:"Ölkələr" }}
+            </li>
+            {% for country in nav_countries %}
+            <li>
+              <a
+                href="{% url 'work_abroad:country_detail' country.slug_az %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition flex items-center space-x-2"
+              >
+                {% if country.flag_emoji %}
+                <img
+                  src="https://flagcdn.com/w20/{{ country.flag_emoji }}.png"
+                  alt="{{ country|localize:'name' }} bayrağı"
+                  class="w-4 h-3 object-cover rounded-sm"
+                />
+                {% else %}
+                <div
+                  class="w-4 h-3 bg-gray-400 rounded-sm flex items-center justify-center"
+                >
+                  <i class="fas fa-flag text-gray-600 text-xs"></i>
+                </div>
+                {% endif %}
+                <span>{{ country|localize:"name"}}</span>
+              </a>
+            </li>
+            {% empty %}
+            <li class="text-gray-400 text-sm px-4 py-2">
+              <i class="fas fa-info-circle mr-2"></i>
+              Hələlik ölkə əlavə edilməyib
+            </li>
+            {% endfor %}
+          </ul>
+        </li>
+
+        <!-- 6. Viza və Sənədləşmə -->
+        <li>
+          <a
+            href="{% url 'visa_documents:index' %}"
+            onclick="toggleMobileMenu()"
+            class="w-full flex items-center justify-between py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+          >
+            <span>{{ translations.nav_visa|default:"Viza" }}</span>
+            <i
+              id="visaIcon"
+              class="fas fa-chevron-down text-xs transition-transform"
+              onclick="
+                event.preventDefault();
+                event.stopPropagation();
+                toggleMobileSubmenu('visaSubmenu');
+              "
+            ></i>
+          </a>
+          <!-- Mobile Submenu -->
+          <ul id="visaSubmenu" class="hidden mt-1 space-y-1 pl-4">
+            <li class="text-gray-300 text-lg font-bold px-4 py-2 uppercase">
+              {{ translations.nav_countries|default:"Ölkələr" }}
+            </li>
+            {% for country in nav_countries %} {% if country.visa_info %}
+            <li>
+              <a
+                href="{% url 'visa_documents:detail' country.slug_az %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition flex items-center space-x-2"
+              >
+                {% if country.flag_emoji %}
+                <img
+                  src="https://flagcdn.com/w20/{{ country.flag_emoji }}.png"
+                  alt="{{ country|localize:'name' }} bayrağı"
+                  class="w-4 h-3 object-cover rounded-sm"
+                />
+                {% else %}
+                <div
+                  class="w-4 h-3 bg-gray-400 rounded-sm flex items-center justify-center"
+                >
+                  <i class="fas fa-flag text-gray-600 text-xs"></i>
+                </div>
+                {% endif %}
+                <span>{{ country|localize:"name" }} </span>
+              </a>
+            </li>
+            {% endif %} {% empty %}
+            <li class="text-gray-400 text-sm px-4 py-2">
+              <i class="fas fa-info-circle mr-2"></i>
+              Hələlik viza məlumatı əlavə edilməyib
+            </li>
+            {% endfor %}
+          </ul>
+        </li>
+
+        <!-- 7. Azərbaycanda Təhsil -->
+        <li>
+          <a
+            href="{% url 'study_aze:universities' %}"
+            onclick="toggleMobileMenu()"
+            class="w-full flex items-center justify-between py-3 px-4 text-white font-semibold hover:bg-primary-800 transition rounded-lg"
+          >
+            <span
+              >{{ translations.nav_azerbaijan_education|default:"Azərbaycanda Təhsil" }}</span
+            >
+            <i
+              id="azerbaijanIcon"
+              class="fas fa-chevron-down text-xs transition-transform"
+              onclick="
+                event.preventDefault();
+                event.stopPropagation();
+                toggleMobileSubmenu('azerbaijanSubmenu');
+              "
+            ></i>
+          </a>
+          <!-- Mobile Submenu -->
+          <ul id="azerbaijanSubmenu" class="hidden mt-1 space-y-1 pl-4">
+            <li>
+              <a
+                href="{% url 'study_aze:universities' %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition"
+                >{{ translations.nav_universities|default:"Universitetlər" }}</a
+              >
+            </li>
+            <li>
+              <a
+                href="{% url 'news:azerbaijan_education_news' %}"
+                onclick="toggleMobileMenu()"
+                class="block py-2 px-4 text-gray-200 text-lg hover:bg-primary-800 rounded-lg transition"
+                >{{ translations.nav_innovations|default:"Yeniliklər" }}</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

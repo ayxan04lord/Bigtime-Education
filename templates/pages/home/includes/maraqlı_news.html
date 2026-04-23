@@ -1,0 +1,129 @@
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+
+<!-- Maraqlı Section -->
+<section class="py-20 relative overflow-hidden">
+  <!-- Background with Gradient -->
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700"
+  ></div>
+
+  <!-- Decorative Elements -->
+  <div
+    class="absolute top-20 left-10 w-32 h-32 bg-green-400 rounded-full opacity-10 blur-2xl animate-pulse"
+  ></div>
+  <div
+    class="absolute bottom-20 right-20 w-40 h-40 bg-emerald-300 rounded-full opacity-15 blur-3xl"
+  ></div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">
+        <span class="text-5xl"></span>{{ translations.home_maraqlı_title|default:"Maraqlı" }}
+      </h2>
+      <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+        {{ translations.home_maraqlı_description|default:"Sizin üçün maraqlı məlumatlar, məsləhətlər və tövsiyələr." }}
+      </p>
+    </div>
+
+    {% if maraqlı_news %}
+    <!-- News Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      {% for news in maraqlı_news %}
+      <article
+        class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover-lift border border-green-100"
+      >
+        <!-- News Image -->
+        <div class="aspect-[16/9] relative overflow-hidden">
+          {% if news.image %}
+          <img
+            src="{{ news.image.url }}"
+            alt="{{ news|get_field_by_language:'title' }}"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          />
+          {% else %}
+          <div
+            class="w-full h-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center"
+          >
+            <i class="fas fa-lightbulb text-white text-4xl opacity-50"></i>
+          </div>
+          {% endif %}
+
+          <!-- Featured Badge -->
+          {% if news.is_featured %}
+          <div
+            class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg"
+          >
+            <i class="fas fa-star mr-1"></i>
+            {{ translations.featured_news|default:"Seçilmiş" }}
+          </div>
+          {% endif %}
+
+          <!-- Date Badge -->
+          <div
+            class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm text-green-700 px-3 py-1 rounded-full text-sm font-semibold"
+          >
+            <i class="fas fa-calendar mr-1"></i>
+            {{ news.published_date|date:"d M Y" }}
+          </div>
+        </div>
+
+        <!-- News Content -->
+        <div class="p-6">
+          <h3
+            class="text-xl font-bold text-gray-800 group-hover:text-green-600 transition-colors duration-300 mb-3 line-clamp-2"
+          >
+            {{ news|get_field_by_language:"title" }}
+          </h3>
+
+          {% if news.description_az or news.description_en or news.description_ru %}
+          <p class="text-gray-600 mb-4 line-clamp-3">
+            {{ news|get_field_by_language:"description"|safe }}
+          </p>
+          {% endif %}
+
+          <!-- Read More Button -->
+          <a
+            href="{{ news.get_absolute_url }}"
+            class="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors group/link"
+          >
+            {{ translations.read_more|default:"Ətraflı oxu" }}
+            <i
+              class="fas fa-arrow-right ml-2 group-hover/link:translate-x-1 transition-transform"
+            ></i>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- View All Button -->
+    {% if total_maraqlı_news > 6 %}
+    <div class="text-center">
+      <a
+        href="{% url 'news:maraqlı_news' %}"
+        class="inline-flex items-center bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
+      >
+        <i class="fas fa-lightbulb mr-3"></i>
+        {{ translations.view_all_maraqlı|default:"Hamısına bax" }}
+        <i class="fas fa-arrow-right ml-3"></i>
+      </a>
+    </div>
+    {% endif %} {% else %}
+    <!-- No News State -->
+    <div class="text-center py-16">
+      <div
+        class="inline-flex items-center justify-center w-24 h-24 bg-white/20 rounded-full mb-6"
+      >
+        <i class="fas fa-lightbulb text-white text-3xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-white mb-4">
+        {{ translations.no_maraqlı_yet|default:"Hələlik məlumat yoxdur" }}
+      </h3>
+      <p class="text-gray-200 max-w-md mx-auto">
+        {{ translations.no_maraqlı_description|default:"Tezliklə maraqlı məlumatlar əlavə ediləcək." }}
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>

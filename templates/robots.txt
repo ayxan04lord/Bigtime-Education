@@ -1,0 +1,32 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml
+
+# Allow important pages
+Allow: /
+Allow: /haqqimizda/
+Allow: /elaqe/
+Allow: /tez-tez-verilen-suallar/
+Allow: /xaricde-is/
+Allow: /viza-senedler/
+Allow: /azerb-tehsil/
+Allow: /beynelxalq-tehsil/
+
+# Allow static files
+Allow: /static/
+Allow: /media/
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /tinymce/
+
+# Disallow search and filter parameters
+Disallow: /*?search=*
+Disallow: /*?filter=*
+Disallow: /*?page=*
+
+# Crawl delay (optional)
+Crawl-delay: 1

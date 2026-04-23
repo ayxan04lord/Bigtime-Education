@@ -1,0 +1,101 @@
+{% extends 'layouts/base.html' %} {% load static %} {% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-primary-900 mb-4">
+        Viza və Sənədləşmə
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Müxtəlif ölkələr üçün viza məlumatları və sənədləşmə prosedurları. Viza
+        almaq üçün lazımi sənədlər və addımlar haqqında ətraflı məlumat.
+      </p>
+    </div>
+
+    {% if countries %}
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+    >
+      {% for country in countries %}
+      <a
+        href="{% url 'visa_documents:detail' country_slug=country.slug_az %}"
+        class="block bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 group overflow-hidden border border-gray-100"
+      >
+        <!-- Country Flag/Image -->
+        <div
+          class="aspect-[3/2] relative overflow-hidden bg-gradient-to-br from-primary-100 to-primary-200"
+        >
+          {% if country.visa_info.visa_image %}
+          <img
+            src="{{ country.visa_info.visa_image.url }}"
+            alt="{{ country.get_name }} Vizası"
+            class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
+          />
+          {% else %}
+          <div class="w-full h-full flex items-center justify-center">
+            <i class="fas fa-passport text-primary-400 text-6xl"></i>
+          </div>
+          {% endif %}
+
+          <!-- Overlay on hover -->
+          <div
+            class="absolute inset-0 bg-primary-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          ></div>
+
+          <!-- Country flag emoji -->
+          {% if country.flag_emoji %}
+          <div
+            class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg"
+          >
+            <img
+              src="https://flagcdn.com/48x36/{{ country.flag_emoji }}.png"
+              alt="{{ country.get_name }}"
+              class="w-8 h-6 object-cover rounded"
+            />
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Country Info -->
+        <div class="p-6">
+          <h3
+            class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors duration-300 mb-2"
+          >
+            {{ country.get_name }} Vizası
+          </h3>
+
+          <p class="text-gray-600 text-sm mb-4">
+            {{ country.visa_info.get_title|truncatewords:15 }}
+          </p>
+
+          <!-- Action button -->
+          <div
+            class="flex items-center text-primary-600 group-hover:text-primary-700 font-semibold"
+          >
+            <span>Ətraflı məlumat</span>
+            <i
+              class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform duration-300"
+            ></i>
+          </div>
+
+          <!-- Decorative line -->
+          <div
+            class="w-12 h-1 bg-accent-400 mt-4 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+          ></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-16">
+      <i class="fas fa-passport text-gray-300 text-6xl mb-6"></i>
+      <h3 class="text-xl font-semibold text-gray-500 mb-2">
+        Hələlik viza məlumatı yoxdur
+      </h3>
+      <p class="text-gray-400">
+        Tezliklə müxtəlif ölkələr üçün viza məlumatları əlavə ediləcək
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,389 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% load translation_tags %} {% block title %}{{ meta_title|default:page_title }}
+- BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block structured_data %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "{{ university.name_az }}",
+    {% if university.name_en %}"alternateName": "{{ university.name_en }}",{% endif %}
+    {% if university.description_az %}"description": "{{ university.description_az|striptags|truncatewords:30 }}",{% endif %}
+    {% if university.official_website %}"url": "{{ university.official_website }}",{% endif %}
+    {% if university.logo %}"logo": "{{ university.logo.url }}",{% endif %}
+    "address": {
+      "@type": "PostalAddress",
+      {% if university.city_az %}"addressLocality": "{{ university.city_az }}",{% endif %}
+      {% if country.flag_emoji %}"addressCountry": "{{ country.flag_emoji|upper }}"{% endif %}
+    }{% if university.founded_year %},
+    "foundingDate": "{{ university.founded_year }}"{% endif %}{% if university.official_website %},
+    "sameAs": ["{{ university.official_website }}"]{% endif %}
+  }
+</script>
+{% endblock %} {% comment %} {% block breadcrumb %} {% include
+'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items
+page_title=page_title %} {% endblock %} {% endcomment %} {% block content %}
+<!-- University Hero Section -->
+<section
+  class="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white relative overflow-hidden"
+>
+  <div class="absolute inset-0 bg-black opacity-20"></div>
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- University Info -->
+      <div>
+        <div class="flex items-center mb-6">
+          <div
+            class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mr-6 p-2"
+          >
+            {% if university.logo %}
+            <img
+              src="{{ university.logo.url }}"
+              alt="{{ university.name_az }} logosu"
+              class="w-full h-full object-contain"
+            />
+            {% else %}
+            <i class="fas fa-university text-3xl text-blue-700"></i>
+            {% endif %}
+          </div>
+          <div>
+            <h1 class="text-4xl md:text-5xl font-black mb-2">
+              {{ university|get_field_by_language:"name" }}
+            </h1>
+            {% if university.name_en and university.name_en != university.name_az %}
+            <p class="text-xl text-blue-200">
+              {{ university|get_field_by_language:"name" }}
+            </p>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if university.description_az or university.description_en or university.description_ru %}
+        <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+          {{university|get_field_by_language:"description"|safe|striptags|truncatewords:25}}
+        </p>
+        {% endif %}
+
+        <!-- Quick Stats -->
+      </div>
+
+      <!-- University Image -->
+      <div class="order-first lg:order-last">
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+          <div
+            class="aspect-video bg-white rounded-xl flex items-center justify-center overflow-hidden"
+          >
+            {% if university.images.exists %} {% with university.images.first as main_image %}
+            <img
+              src="{{ main_image.image.url }}"
+              alt="{{ university|get_field_by_language:'name' }}"
+              class="w-full h-full object-cover"
+            />
+            {% endwith %} {% else %}
+            <img
+              src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+              alt="{{ university|get_field_by_language:'name' }}"
+              class="w-full h-full object-cover"
+            />
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- University Details Section -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid lg:grid-cols-3 gap-12">
+      <!-- Main Content -->
+      <div class="lg:col-span-2">
+        <!-- About University -->
+        <div class="mb-12">
+          <h2 class="text-3xl font-bold text-primary-700 mb-6">
+            {% trans 'university_about_title' %}
+          </h2>
+          <div class="prose prose-lg max-w-none text-gray-700">
+            {% if university.content_az or university.content_en or university.content_ru %} {{ university|get_field_by_language:"content"|safe }} {% elif university.description_az or university.description_en or university.description_ru %} {{ university|get_field_by_language:"description"|safe }} {% else %}
+            <p class="mb-4">
+              {{ university|get_field_by_language:"name" }} {% trans 'university_info_coming_soon' %}
+            </p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- University Gallery -->
+        <div class="mb-12">
+          <h2 class="text-3xl font-bold text-primary-700 mb-6">
+            {% trans 'university_gallery_title' %}
+          </h2>
+
+          <!-- Gallery Slider -->
+          <div class="gallery-container overflow-hidden rounded-2xl">
+            <div
+              class="gallery-slider flex transition-transform duration-300 ease-in-out"
+              id="gallerySlider"
+            >
+              {% if university.images.exists %} {% for image in university.images.all %}
+              <div
+                class="gallery-slide flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 p-2"
+              >
+                <div
+                  class="bg-gray-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  style="height: 300px"
+                >
+                  <img
+                    src="{{ image.image.url }}"
+                    alt="{{ university|get_field_by_language:'name' }} - {% trans 'university_image' %} {{ forloop.counter }}"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              {% endfor %} {% else %}
+              <!-- Default images if no university images -->
+              <div
+                class="gallery-slide flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 p-2"
+              >
+                <div
+                  class="bg-gray-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  style="height: 300px"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="{% trans 'university_campus' %}"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="gallery-slide flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 p-2"
+              >
+                <div
+                  class="bg-gray-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  style="height: 300px"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="{% trans 'university_library' %}"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="gallery-slide flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 p-2"
+              >
+                <div
+                  class="bg-gray-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  style="height: 300px"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="{% trans 'university_laboratory' %}"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Gallery Info -->
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-1">
+        <!-- Quick Info -->
+        <div class="bg-gray-50 p-6 rounded-2xl mb-8 sticky top-8">
+          <h3 class="text-xl font-bold text-primary-700 mb-6">
+            {% trans 'university_quick_info' %}
+          </h3>
+
+          <div class="space-y-4">
+            {% if university.city_az %}
+            <div
+              class="flex justify-between items-center py-2 border-b border-gray-200"
+            >
+              <span class="text-gray-600">{% trans 'university_city' %}:</span>
+              <span class="font-semibold"
+                >{{ university|get_field_by_language:"city" }}</span
+              >
+            </div>
+            {% endif %} {% if university.university_type %}
+            <div
+              class="flex justify-between items-center py-2 border-b border-gray-200"
+            >
+              <span class="text-gray-600">{% trans 'university_type' %}:</span>
+              <span class="font-semibold">{{ university_type }}</span>
+            </div>
+            {% endif %} {% if university.founded_year %}
+            <div
+              class="flex justify-between items-center py-2 border-b border-gray-200"
+            >
+              <span class="text-gray-600"
+                >{% trans 'university_founded_year' %}:</span
+              >
+              <span class="font-semibold">{{ university.founded_year }}</span>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-8 space-y-3">
+            {% if university.official_website %}
+            <a
+              href="{{ university.official_website }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full bg-primary-700 hover:bg-primary-800 text-white font-bold py-3 px-4 rounded-lg transition text-center block"
+            >
+              <i class="fas fa-external-link-alt mr-2"></i>
+              {% trans 'university_official_website' %}
+            </a>
+            {% endif %}
+            <a
+              href="{% url 'contact:index' %}"
+              class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition text-center block"
+            >
+              <i class="fas fa-phone mr-2"></i>
+              {% trans 'university_get_consultation' %}
+            </a>
+          </div>
+        </div>
+
+        <!-- Related Universities -->
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const slider = document.getElementById("gallerySlider");
+    const slides = slider.querySelectorAll(".gallery-slide");
+    const slideWidth = slides[0].offsetWidth;
+    let currentIndex = 0;
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+    let startTransform = 0;
+
+    // Calculate max slides visible
+    function getVisibleSlides() {
+      const containerWidth = slider.parentElement.offsetWidth;
+      if (window.innerWidth >= 1024) return 3; // lg: 3 slides
+      if (window.innerWidth >= 640) return 2; // sm: 2 slides
+      return 1; // mobile: 1 slide
+    }
+
+    function updateSliderPosition() {
+      const visibleSlides = getVisibleSlides();
+      const maxIndex = Math.max(0, slides.length - visibleSlides);
+      currentIndex = Math.min(currentIndex, maxIndex);
+
+      const translateX = -(currentIndex * (100 / visibleSlides));
+      slider.style.transform = `translateX(${translateX}%)`;
+    }
+
+    // Touch events
+    slider.addEventListener("touchstart", function (e) {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+      startTransform = currentIndex;
+      slider.style.transition = "none";
+    });
+
+    slider.addEventListener("touchmove", function (e) {
+      if (!isDragging) return;
+
+      currentX = e.touches[0].clientX;
+      const diffX = startX - currentX;
+      const visibleSlides = getVisibleSlides();
+      const slidePercentage = 100 / visibleSlides;
+      const movePercentage = (diffX / slider.offsetWidth) * 100;
+
+      const newTransform = -(startTransform * slidePercentage) - movePercentage;
+      slider.style.transform = `translateX(${newTransform}%)`;
+    });
+
+    slider.addEventListener("touchend", function (e) {
+      if (!isDragging) return;
+
+      isDragging = false;
+      slider.style.transition = "transform 0.3s ease-in-out";
+
+      const diffX = startX - currentX;
+      const threshold = 50; // minimum swipe distance
+
+      if (Math.abs(diffX) > threshold) {
+        const visibleSlides = getVisibleSlides();
+        const maxIndex = Math.max(0, slides.length - visibleSlides);
+
+        if (diffX > 0 && currentIndex < maxIndex) {
+          currentIndex++;
+        } else if (diffX < 0 && currentIndex > 0) {
+          currentIndex--;
+        }
+      }
+
+      updateSliderPosition();
+    });
+
+    // Mouse events for desktop
+    slider.addEventListener("mousedown", function (e) {
+      startX = e.clientX;
+      isDragging = true;
+      startTransform = currentIndex;
+      slider.style.transition = "none";
+      e.preventDefault();
+    });
+
+    document.addEventListener("mousemove", function (e) {
+      if (!isDragging) return;
+
+      currentX = e.clientX;
+      const diffX = startX - currentX;
+      const visibleSlides = getVisibleSlides();
+      const slidePercentage = 100 / visibleSlides;
+      const movePercentage = (diffX / slider.offsetWidth) * 100;
+
+      const newTransform = -(startTransform * slidePercentage) - movePercentage;
+      slider.style.transform = `translateX(${newTransform}%)`;
+    });
+
+    document.addEventListener("mouseup", function (e) {
+      if (!isDragging) return;
+
+      isDragging = false;
+      slider.style.transition = "transform 0.3s ease-in-out";
+
+      const diffX = startX - currentX;
+      const threshold = 50;
+
+      if (Math.abs(diffX) > threshold) {
+        const visibleSlides = getVisibleSlides();
+        const maxIndex = Math.max(0, slides.length - visibleSlides);
+
+        if (diffX > 0 && currentIndex < maxIndex) {
+          currentIndex++;
+        } else if (diffX < 0 && currentIndex > 0) {
+          currentIndex--;
+        }
+      }
+
+      updateSliderPosition();
+    });
+
+    // Handle window resize
+    window.addEventListener("resize", function () {
+      updateSliderPosition();
+    });
+
+    // Initialize
+    updateSliderPosition();
+  });
+</script>
+{% endblock %}

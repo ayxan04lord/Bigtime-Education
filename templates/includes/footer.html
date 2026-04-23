@@ -1,0 +1,153 @@
+{% load static %} {% load multilingual_tags %}
+<!-- Footer -->
+<footer class="bg-primary-900 text-white py-12">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+        {% if site_settings.logo_white %}
+        <img
+          src="{{ site_settings.logo_white.url }}"
+          alt="{{ site_settings.site_name|default:'BIG TIME Education' }} Logo"
+          class="h-16 w-auto mb-4"
+        />
+        {% else %}
+        <img
+          src="{% static 'img/logo.png' %}"
+          alt="BIG TIME Education Logo"
+          class="h-16 w-auto mb-4"
+        />
+        {% endif %}
+        <p class="text-gray-400 mt-2 leading-relaxed">
+          {{ site_settings.footer_description|default:translations.footer_description|default:"Xaricdə təhsil üçün ən etibarlı tərəfdaşınız. Gələcəyinizə investisiya edin!" }}
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-4 text-accent-400">
+          {{ translations.footer_quick_links|default:"Keçidlər" }}
+        </h4>
+        <ul class="space-y-2 text-gray-400">
+          <li>
+            <a
+              href="{% url 'home:index' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_home|default:"Ana Səhifə" }}</a
+            >
+          </li>
+          <li>
+            <a
+              href="{% url 'home:about' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_haqqimizda|default:"Haqqımızda" }}</a
+            >
+          </li>
+          <li>
+            <a
+              href="{% url 'international_education:ausbildung_programs' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_international_education|default:"Beynəlxalq Təhsil" }}</a
+            >
+          </li>
+          <li>
+            <a
+              href="{% url 'medical_tourism:index' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_medical_tourism|default:"Tibbi Turizm" }}</a
+            >
+          </li>
+          <li>
+            <a
+              href="{% url 'work_abroad:index' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_work_abroad|default:"Xaricdə İş" }}</a
+            >
+          </li>
+          <li>
+            <a
+              href="{% url 'visa_documents:index' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_visa|default:"Viza" }}</a
+            >
+          </li>
+          <li>
+            <a
+              href="{% url 'study_aze:universities' %}"
+              class="hover:text-accent-400 transition"
+              >{{ translations.nav_azerbaijan_education|default:"Azərbaycanda Təhsil" }}</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-4 text-accent-400">
+          {{ translations.edu_countries|default:"Ölkələr" }}
+        </h4>
+        <ul class="space-y-2 text-gray-400">
+          {% for country in nav_countries|slice:":6" %}
+          <li>
+            <a
+              href="{% country_url country %}"
+              class="hover:text-accent-400 transition"
+              >{{ country|localize:"name" }}</a
+            >
+          </li>
+          {% empty %}
+          <li class="text-gray-500">
+            {{ translations.no_content_available|default:"Ölkə məlumatı yoxdur" }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-4 text-accent-400">
+          {{ translations.nav_contact|default:"Əlaqə" }}
+        </h4>
+        <ul class="space-y-3 text-gray-400">
+          {% if site_settings.phone_primary %}
+          <li class="flex items-start">
+            <i class="fas fa-phone mr-3 mt-1" aria-hidden="true"></i>
+            <div>
+              <div>{{ site_settings.phone_primary }}</div>
+              {% if site_settings.phone_secondary %}
+              <div>{{ site_settings.phone_secondary }}</div>
+              {% endif %}
+            </div>
+          </li>
+          {% endif %} {% if site_settings.email_primary %}
+          <li class="flex items-start">
+            <i class="fas fa-envelope mr-3 mt-1" aria-hidden="true"></i>
+            <div>
+              <div>{{ site_settings.email_primary }}</div>
+              {% if site_settings.email_secondary %}
+              <div>{{ site_settings.email_secondary }}</div>
+              {% endif %}
+            </div>
+          </li>
+          {% endif %}
+        </ul>
+        <div class="flex space-x-3 mt-6">
+          {% for network in social_networks %}
+          <a
+            href="{{ network.get_formatted_url }}"
+            class="w-10 h-10 bg-primary-700 hover:bg-accent-500 rounded-full flex items-center justify-center transition hover-scale"
+            aria-label="{{ network.get_platform_display }}"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <i class="{{ network.icon_class }}" aria-hidden="true"></i>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-primary-700 pt-8 text-center text-gray-400">
+      <p>
+        &copy; 2025 BIG TIME Education. {{ translations.footer_copyright|default:"Bütün hüquqlar qorunur" }}.
+      </p>
+      <p class="text-sm mt-2">
+        {{ translations.footer_made_with_love|default:"Tələbələr üçün" }}
+        <span class="text-red-500">❤</span>
+        {{translations.footer_prepared|default:"ilə hazırlanıb" }}
+      </p>
+    </div>
+  </div>
+</footer>

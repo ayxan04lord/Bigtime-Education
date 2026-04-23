@@ -1,0 +1,223 @@
+{% extends "admin/change_list.html" %} {% load static %} {% block extrahead %}
+{{ block.super }}
+<style>
+  .real-time-search {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+  }
+
+  .real-time-search input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+  }
+
+  .real-time-search input:focus {
+    outline: none;
+    border-color: #007cba;
+    box-shadow: 0 0 0 3px rgba(0, 124, 186, 0.1);
+  }
+
+  .search-results {
+    margin-top: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .no-results {
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+    text-align: center;
+    background: #fff;
+    border-radius: 4px;
+    border: 1px solid #eee;
+  }
+
+  .highlight {
+    background-color: #ffeb3b;
+    font-weight: bold;
+    padding: 1px 2px;
+    border-radius: 2px;
+  }
+
+  .translation-row {
+    padding: 12px;
+    border: 1px solid #eee;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background: #fff;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .translation-row:hover {
+    background-color: #f0f8ff;
+    border-color: #007cba;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .translation-key {
+    font-weight: bold;
+    color: #007cba;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .translation-text {
+    color: #666;
+    font-size: 13px;
+    margin: 3px 0;
+    line-height: 1.4;
+  }
+
+  .translation-text strong {
+    color: #333;
+    font-weight: 600;
+  }
+
+  .search-count {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="real-time-search">
+  <input
+    type="text"
+    id="realTimeSearch"
+    placeholder="🔍 Açar sözü, tərcümə mətnləri və ya təsvir üzrə axtarış edin..."
+  />
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+{{ block.super }}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("realTimeSearch");
+    const searchResults = document.getElementById("searchResults");
+    const originalTable = document.querySelector("#result_list");
+    let searchTimeout;
+
+    searchInput.addEventListener("input", function () {
+      clearTimeout(searchTimeout);
+      const query = this.value.trim();
+
+      if (query.length === 0) {
+        searchResults.innerHTML = "";
+        if (originalTable) {
+          originalTable.style.display = "";
+        }
+        return;
+      }
+
+      if (query.length < 2) {
+        searchResults.innerHTML =
+          '<div class="no-results">Ən azı 2 hərf daxil edin</div>';
+        return;
+      }
+
+      searchResults.innerHTML = '<div class="loading">Axtarılır...</div>';
+
+      searchTimeout = setTimeout(() => {
+        performSearch(query);
+      }, 300);
+    });
+
+    function performSearch(query) {
+      fetch(`/admin/core/translation/?q=${encodeURIComponent(query)}`, {
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      })
+        .then((response) => response.text())
+        .then((html) => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, "text/html");
+          const resultTable = doc.querySelector("#result_list");
+
+          if (resultTable && resultTable.querySelector("tbody tr")) {
+            if (originalTable) {
+              originalTable.style.display = "none";
+            }
+
+            const rows = resultTable.querySelectorAll("tbody tr");
+            const count = rows.length;
+            let resultsHtml = `<div class="search-count">${count} nəticə tapıldı</div>`;
+
+            rows.forEach((row) => {
+              const cells = row.querySelectorAll("td");
+              if (cells.length >= 4) {
+                const editLink = row.querySelector("a");
+                const key = cells[1].textContent.trim();
+                const category = cells[2].textContent.trim();
+                const azText = cells[3].textContent.trim();
+                const enText = cells[4].textContent.trim();
+                const ruText = cells[5].textContent.trim();
+
+                resultsHtml += `
+                            <div class="translation-row" onclick="window.location.href='${editLink ? editLink.href : "#"}'">
+                                <div class="translation-key">${highlightText(key, query)} <span style="color: #999; font-weight: normal;">(${category})</span></div>
+                                <div class="translation-text"><strong>AZ:</strong> ${highlightText(azText || "Boş", query)}</div>
+                                <div class="translation-text"><strong>EN:</strong> ${highlightText(enText || "Boş", query)}</div>
+                                <div class="translation-text"><strong>RU:</strong> ${highlightText(ruText || "Boş", query)}</div>
+                            </div>
+                        `;
+              }
+            });
+
+            searchResults.innerHTML = resultsHtml;
+          } else {
+            if (originalTable) {
+              originalTable.style.display = "none";
+            }
+            searchResults.innerHTML =
+              '<div class="no-results">Heç bir nəticə tapılmadı</div>';
+          }
+        })
+        .catch((error) => {
+          console.error("Axtarış xətası:", error);
+          searchResults.innerHTML =
+            '<div class="no-results">Axtarış zamanı xəta baş verdi</div>';
+        });
+    }
+
+    function highlightText(text, query) {
+      if (!text || !query) return text;
+
+      const regex = new RegExp(
+        `(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
+        "gi",
+      );
+      return text.replace(regex, '<span class="highlight">$1</span>');
+    }
+
+    // Enter düyməsi ilə axtarış
+    searchInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const query = this.value.trim();
+        if (query.length >= 2) {
+          performSearch(query);
+        }
+      }
+    });
+  });
+</script>
+{% endblock %}

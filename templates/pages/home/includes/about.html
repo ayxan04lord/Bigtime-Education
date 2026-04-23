@@ -1,0 +1,67 @@
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section id="about" class="py-20 bg-white animate-on-scroll">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+        <span class="text-accent-500"
+          >{{ translations.about_company_name|default:"BIG TIME EDUCATION" }}</span
+        >
+        {{ translations.about_title_bigtime|default:"HAQQINDA" }}
+      </h2>
+      <p class="text-xl text-gray-600 leading-relaxed">
+        {{ translations.about_description|default:"BIG TIME Education 10 ildən artıq təcrübə ilə Azərbaycan tələbələrinin Rusiya universitetlərində təhsil almalarına kömək edir. Biz yalnız qəbul prosesində deyil, tələbələrimizin bütün təhsil müddəti ərzində yanlarındayıq." }}
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div
+        class="text-center p-8 bg-gradient-to-br from-primary-50 to-white rounded-2xl hover-lift"
+      >
+        <div
+          class="w-20 h-20 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl"
+        >
+          <i class="fas fa-award text-3xl text-white" aria-hidden="true"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-primary-700 mb-4">
+          {{ translations.word_accreditation|default:"Akkreditasiya" }}
+        </h3>
+        <p class="text-gray-600">
+          {{ translations.desc_accreditation|default:"Rəsmi akkreditasiyalı təşkilat. Bütün universitetlərimiz dövlət tərəfindən tanınır." }}
+        </p>
+      </div>
+      <div
+        class="text-center p-8 bg-gradient-to-br from-accent-50 to-white rounded-2xl hover-lift"
+      >
+        <div
+          class="w-20 h-20 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl"
+        >
+          <i
+            class="fas fa-headset text-3xl text-primary-900"
+            aria-hidden="true"
+          ></i>
+        </div>
+        <h3 class="text-2xl font-bold text-primary-700 mb-4">
+          {{ translations.support_24_7|default:"24/7 Dəstək" }}
+        </h3>
+        <p class="text-gray-600">
+          {{ translations.desc_support|default:"Hər zaman tələbələrimizin xidmətindəyik. İstənilən sualınıza cavab veririk." }}
+        </p>
+      </div>
+      <div
+        class="text-center p-8 bg-gradient-to-br from-primary-50 to-white rounded-2xl hover-lift"
+      >
+        <div
+          class="w-20 h-20 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl"
+        >
+          <i class="fas fa-globe text-3xl text-white" aria-hidden="true"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-primary-700 mb-4">
+          {{ translations.international_network|default:"Beynəlxalq şəbəkə" }}
+        </h3>
+        <p class="text-gray-600">
+          {{ translations.desc_network|default:"Rusiyanın müxtəlif şəhərlərində yerləşən 50+ universitetlə əməkdaşlıq." }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

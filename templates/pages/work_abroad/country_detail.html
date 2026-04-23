@@ -1,0 +1,147 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% load translation_tags %} {% block title %}{{ meta_title|default:page_title }} - BIG TIME Education{%endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %}
+{% block content %}
+
+<!-- Country Work Detail Section -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center mb-6">
+        {% if country.flag_emoji %}
+        <img
+          src="https://flagcdn.com/w80/{{ country.flag_emoji }}.png"
+          alt="{{ country|get_field_by_language:'name' }} {% trans 'country_flag' %}"
+          class="w-16 h-12 object-cover rounded-sm shadow-lg mr-4"
+        />
+        {% endif %}
+        <h1 class="text-4xl md:text-5xl font-black text-primary-700">
+          {% get_current_language as current_lang %} {% if current_lang == 'az' %} {{ country|get_field_by_language:"name"|add_locative_suffix }} {% trans 'work_opportunities' %} {% else %} {% trans 'work_opportunities_in' %} {{ country|get_field_by_language:"name" }}
+          {% endif %}
+        </h1>
+      </div>
+      {% if work_info.get_title %}
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {{ work_info|get_field_by_language:"title" }}
+      </p>
+      {% endif %}
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <!-- Left Side - Content -->
+      <div>
+        {% if work_info.content_az or work_info.content_en or work_info.content_ru %}
+        <div class="prose prose-lg max-w-none text-gray-700">
+          {{ work_info|get_field_by_language:"content"|safe }}
+        </div>
+        {% else %}
+        <div class="prose prose-lg max-w-none text-gray-700">
+          <h2 class="text-3xl font-bold text-primary-700 mb-6">
+            {% get_current_language as current_lang %} {% if current_lang == 'az' %} {{ country|get_field_by_language:"name"|add_locative_suffix}} {% trans 'work_opportunities' %} {% else %} {% trans 'work_opportunities_in' %} {{ country|get_field_by_language:"name" }} {% endif %}
+          </h2>
+          <p class="text-xl text-gray-600 mb-6">
+            {% get_current_language as current_lang %} {% if current_lang == 'az' %} {{ country|get_field_by_language:"name"|add_locative_suffix}} {% trans 'work_info_coming_soon' %} {% else %} {% trans 'work_info_about' %} {{ country|get_field_by_language:"name" }} {% trans 'work_info_coming_soon' %} {% endif %}
+          </p>
+          <p class="mb-4">{% trans 'work_contact_description' %}</p>
+        </div>
+        {% endif %}
+
+        <!-- Contact CTA -->
+        <div
+          class="mt-8 p-6 bg-primary-50 rounded-xl border border-primary-200"
+        >
+          <h3 class="text-xl font-bold text-primary-700 mb-4">
+            <i class="fas fa-phone mr-2"></i>
+            {% trans 'consultation_needed' %}
+          </h3>
+          <p class="text-gray-600 mb-4">
+            {% get_current_language as current_lang %} {% if current_lang == 'az' %} {{ country|get_field_by_language:"name"|add_locative_suffix}} {% trans 'work_consultation_description' %} {% else %} {% trans 'work_consultation_about' %} {{ country|get_field_by_language:"name" }} {% trans 'work_consultation_description' %} {% endif %}
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href="{% url 'contact:index' %}"
+              class="inline-flex items-center bg-primary-700 hover:bg-primary-800 text-white font-bold px-6 py-3 rounded-lg transition"
+            >
+              <i class="fas fa-phone mr-2"></i>
+              {% trans 'contact_us' %}
+            </a>
+            {% for network in social_networks %} {% if network.platform == 'whatsapp' %}
+            <a
+              href="{{ network.get_formatted_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-lg transition"
+            >
+              <i class="fab fa-whatsapp mr-2"></i>
+              WhatsApp
+            </a>
+            {% endif %} {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Image -->
+      <div class="lg:sticky lg:top-8">
+        <div
+          class="bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl p-8"
+        >
+          {% if work_info.image %}
+          <img
+            src="{{ work_info.image.url }}"
+            alt="{{ country|get_field_by_language:'name' }} {% trans 'work_opportunities' %}"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          {% else %}
+          <img
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            alt="{{ country|get_field_by_language:'name' }} {% trans 'work_opportunities' %}"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Countries Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-primary-700 mb-4">
+        {% trans 'other_countries_work_opportunities' %}
+      </h2>
+      <p class="text-gray-600">{% trans 'explore_other_countries_work' %}</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for other_country in nav_countries %} {% if other_country != country %}
+      <a
+        href="{% url 'work_abroad:country_detail' other_country.slug_az %}"
+        class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 hover:scale-105 group"
+      >
+        <div class="flex items-center space-x-4">
+          {% if other_country.flag_emoji %}
+          <img
+            src="https://flagcdn.com/w40/{{ other_country.flag_emoji }}.png"
+            alt="{{ other_country|get_field_by_language:'name' }} {% trans 'country_flag' %}"
+            class="w-10 h-7 object-cover rounded-sm"
+          />
+          {% endif %}
+          <div>
+            <h3 class="font-bold text-primary-700 group-hover:text-primary-800">
+              {% get_current_language as current_lang %} {% if current_lang == 'az' %} {{ other_country|get_field_by_language:"name"|add_locative_suffix }}
+              {% trans 'work_short' %} {% else %} {% trans 'work_in' %} {{other_country|get_field_by_language:"name" }} {% endif %}
+            </h3>
+            <span class="text-sm text-gray-600"
+              >{% trans 'work_opportunities' %}</span
+            >
+          </div>
+        </div>
+      </a>
+      {% endif %} {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

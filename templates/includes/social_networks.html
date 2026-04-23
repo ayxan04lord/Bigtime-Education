@@ -1,0 +1,29 @@
+{% load social_tags %} {% if social_networks %} {% if style == 'buttons' %}
+<!-- Dairəvi Button Stili -->
+<div class="flex justify-center {{ size_classes.spacing }}">
+  {% for network in social_networks %} {% social_icon network size 'button' %}
+  {% endfor %}
+</div>
+
+{% elif style == 'list' %}
+<!-- Siyahı Stili -->
+<div class="space-y-2">
+  {% for network in social_networks %}
+  <a
+    href="{{ network.get_formatted_url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex items-center space-x-3 {{ network.text_color_class }} transition"
+  >
+    <i class="{{ network.icon_class }} {{ size_classes.icon }}"></i>
+    <span class="font-medium">{{ network.get_platform_display }}</span>
+  </a>
+  {% endfor %}
+</div>
+
+{% else %}
+<!-- Sadə İkon Stili (default) -->
+<div class="flex justify-center {{ size_classes.spacing }}">
+  {% for network in social_networks %} {% social_icon network size 'icon' %} {% endfor %}
+</div>
+{% endif %} {% endif %}

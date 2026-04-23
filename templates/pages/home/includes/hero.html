@@ -1,0 +1,112 @@
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="relative overflow-hidden">
+  <!-- Background Image - Full Width -->
+  <div class="absolute inset-0 w-full h-full">
+    <div class="relative w-full h-full">
+      {% if hero_section and hero_section.hero_image %}
+      <img
+        src="{{ hero_section.hero_image.url }}"
+        alt="{{ hero_section.get_title }}"
+        class="w-full h-full object-cover"
+      />
+      {% else %}
+      <img
+        src="{% static 'img/herro6.png' %}"
+        alt="Beynəlxalq tələbə"
+        class="w-full h-full object-cover"
+      />
+      {% endif %}
+      <!-- Dark Gradient Overlay for Text Readability -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-primary-900/50 via-primary-900/30 to-primary-900/20"
+      ></div>
+      <!-- Decorative Shape Overlays -->
+      <div
+        class="absolute top-20 right-10 w-32 h-32 bg-accent-400 rounded-full opacity-20 blur-2xl animate-pulse-slow"
+      ></div>
+      <div
+        class="absolute bottom-20 right-20 w-40 h-40 bg-primary-400 rounded-full opacity-15 blur-3xl float-animation"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="container mx-auto px-4 relative z-10">
+    <div
+      class="flex items-center justify-center lg:justify-start min-h-[500px] sm:min-h-[600px] lg:min-h-[750px] py-8 sm:py-12 md:py-16"
+    >
+      <!-- Content -->
+      <div class="animate-slide-left max-w-2xl w-full">
+        <!-- Main Heading -->
+        <h1
+          class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-4 sm:mb-6 leading-[1.1]"
+        >
+          {% if hero_section %}
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-accent-400 via-accent-300 to-primary-300"
+            >{{ hero_section|get_field_by_language:"title"|safe }}</span
+          >
+          {% else %}
+          <span class="text-white"
+            >{{ translations.hero_study|default:"Təhsil" }}</span
+          >
+          <br />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-accent-400 to-accent-300"
+            >{{ translations.hero_international|default:"Beynəlxalq" }}</span
+          >
+          <br />
+          <span class="text-white"
+            >{{ translations.hero_education|default:"Təhsil" }}</span
+          >
+          {% endif %}
+        </h1>
+
+        <!-- Description -->
+        <h6
+          class="sm:text-lg md:text-xl mb-10 sm:mb-16 leading-relaxed font-medium"
+          style="color: white !important"
+        >
+          {% if hero_section %} {{ hero_section|get_field_by_language:"description"|safe }} {% else %} {{ translations.hero_default_description|default:"Xaricdə keyfiyyətli təhsil üçün ən etibarlı tərəfdaşınız" }} {% endif %}
+        </h6>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-10">
+          {% if hero_section and hero_section.button_link %}
+          <a
+            href="{{ hero_section.button_link }}"
+            target="_blank"
+            class="group relative bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-primary-900 font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-lg transition-all shadow-lg hover:shadow-2xl text-center overflow-hidden text-sm sm:text-base"
+          >
+            <span class="relative z-10 flex items-center justify-center">
+              <i class="fas fa-user-graduate mr-2" aria-hidden="true"></i>
+              {% if hero_section.button_text_az or hero_section.button_text_en or hero_section.button_text_ru %} {{ hero_section|get_field_by_language:"button_text" }} {% else %} {{ translations.btn_learn_more|default:"Ətraflı" }} {% endif %}
+            </span>
+            <div
+              class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+            ></div>
+          </a>
+          {% else %}
+          <button
+            onclick="openApplyModal()"
+            class="group relative bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-primary-900 font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-lg transition-all shadow-lg hover:shadow-2xl text-center overflow-hidden text-sm sm:text-base"
+          >
+            <span class="relative z-10 flex items-center justify-center">
+              <i class="fas fa-user-graduate mr-2" aria-hidden="true"></i>
+              {{ translations.btn_learn_more|default:"Ətraflı" }}
+            </span>
+            <div
+              class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+            ></div>
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Wave Decoration -->
+  <div
+    class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white/60 via-blue-50/30 to-transparent pointer-events-none"
+  ></div>
+</section>

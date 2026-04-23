@@ -1,0 +1,94 @@
+<!-- Success Stories Section -->
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+        {{ translations.success_stories_title_1|default:"Uğur" }}
+        <span class="text-accent-500"
+          >{{ translations.success_stories_title_2|default:"hekayələri" }}</span
+        >
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {{ translations.success_stories_description|default:"Tələbələrimizin xaricdə əldə etdiyi uğurlar bizim ən böyük qürurumuz" }}
+      </p>
+    </div>
+
+    {% if success_stories %}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for story in success_stories %}
+      <div
+        class="bg-white rounded-2xl shadow-lg overflow-hidden hover-lift card-shine"
+      >
+        <div class="relative">
+          {% if story.image %}
+          <img
+            src="{{ story.image.url }}"
+            alt="{{ story|get_field_by_language:'name' }}"
+            class="w-full h-48 object-cover"
+          />
+          {% else %}
+          <div
+            class="w-full h-48 bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center"
+          >
+            <i class="fas fa-user-graduate text-primary-600 text-4xl"></i>
+          </div>
+          {% endif %}
+          <div
+            class="absolute top-4 left-4 bg-primary-700 text-white px-3 py-1 rounded-full text-sm font-semibold"
+          >
+            {{ story|get_field_by_language:'university' }}
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-primary-700 mb-2">
+            {{ story|get_field_by_language:'name' }}
+          </h3>
+          <p class="text-accent-500 font-semibold mb-3">
+            {{ story|get_field_by_language:'university' }}
+          </p>
+          <p class="text-gray-600 mb-4">
+            "{{ story|get_field_by_language:'review' }}"
+          </p>
+          <div class="flex items-center justify-between">
+            {% if story.education_years %}
+            <span class="text-gray-500 text-sm"
+              >{{ story.education_years }}</span
+            >
+            {% else %}
+            <span class="text-gray-500 text-sm">-</span>
+            {% endif %}
+            <div class="flex text-yellow-400">
+              {% for i in "12345"|make_list %} {% if forloop.counter <= story.rating %}
+              <i class="fas fa-star"></i>
+              {% else %}
+              <i class="far fa-star"></i>
+              {% endif %} {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <!-- Fallback content if no success stories -->
+    <div class="text-center text-gray-600">
+      <p class="text-xl">Uğur hekayələri yüklənir...</p>
+    </div>
+    {% endif %}
+
+    <!-- CTA -->
+    <div class="text-center mt-12">
+      <p class="text-lg text-gray-600 mb-6">
+        {{ translations.success_stories_cta_question|default:"Siz də onlar kimi uğurlu olmaq istəyirsiniz?" }}
+      </p>
+      <button
+        onclick="openApplyModal()"
+        class="bg-primary-700 hover:bg-primary-800 text-white font-bold px-8 py-4 rounded-xl transition hover-scale"
+      >
+        <i class="fas fa-rocket mr-2"></i>
+        {{ translations.success_stories_cta_button|default:"İndi başlayın" }}
+      </button>
+    </div>
+  </div>
+</section>

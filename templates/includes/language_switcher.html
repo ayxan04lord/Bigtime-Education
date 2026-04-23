@@ -1,0 +1,12 @@
+<!-- Language Switcher - Sadə versiya -->
+<div class="language-switcher flex items-center space-x-2">
+  {% for language in languages %}
+  <a
+    href="?lang={{ language.code }}"
+    class="px-3 py-1 text-sm font-medium rounded-md transition-colors duration-200 {% if current_language == language.code %} bg-primary-600 text-white {% else %} text-gray-600 hover:text-primary-600 hover:bg-gray-100 {% endif %}"
+    title="{{ language.full_name }}"
+  >
+    {{ language.name }}
+  </a>
+  {% endfor %}
+</div>

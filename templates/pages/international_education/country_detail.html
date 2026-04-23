@@ -1,0 +1,96 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+<!-- Country Hero Section -->
+<section class="py-20 bg-white text-gray-900 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gray-50 opacity-50"></div>
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="flex items-center justify-center mb-6">
+        <div
+          class="w-16 h-16 flex items-center justify-center mr-4 overflow-hidden"
+        >
+          <img
+            src="{{ country_flag_url }}"
+            alt="{{ country_name }} bayrağı"
+            class="w-20 h-10 object-cover rounded"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'block';
+            "
+          />
+          <span class="text-2xl hidden">🌍</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-black text-gray-900">
+          {% get_current_language as current_lang %} {% if current_lang == 'az' %}
+          <span class="text-primary-600"
+            >{{ country|get_field_by_language:"name"|add_locative_suffix }}</span
+          >
+          {{ translations.hero_education|default:"Təhsil" }} {% else %} {{ translations.education_in_country|default:"Education in" }}
+          <span class="text-primary-600"
+            >{{ country|get_field_by_language:"name" }}</span
+          >
+          {% endif %}
+        </h1>
+      </div>
+
+      <!-- University Type Selection -->
+      <div class="grid md:grid-cols-2 gap-8 mt-12 max-w-2xl mx-auto">
+        <!-- State Universities -->
+        <a
+          href="{% url 'international_education:university_list' country_slug 'dovlet' %}"
+          class="bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-primary-300 p-8 rounded-2xl transition-all duration-300 hover-scale group shadow-lg hover:shadow-xl"
+        >
+          <div
+            class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+          >
+            <i class="fas fa-university text-2xl text-white"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-900">
+            {{ translations.university_government|default:"Dövlət Universitetləri" }}
+          </h3>
+
+          <div class="text-3xl font-black text-primary-600">
+            {{ state_count }}
+          </div>
+          <p class="text-sm text-gray-500">
+            {{ translations.edu_universities|default:"Universitet" }}
+          </p>
+        </a>
+
+        <!-- Private Universities -->
+        <a
+          href="{% url 'international_education:university_list' country_slug 'ozel' %}"
+          class="bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-primary-300 p-8 rounded-2xl transition-all duration-300 hover-scale group shadow-lg hover:shadow-xl"
+        >
+          <div
+            class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+          >
+            <i class="fas fa-building text-2xl text-white"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-900">
+            {{ translations.university_private|default:"Özəl Universitetlər" }}
+          </h3>
+
+          <div class="text-3xl font-black text-primary-600">
+            {{ private_count }}
+          </div>
+          <p class="text-sm text-gray-500">
+            {{ translations.edu_universities|default:"Universitet" }}
+          </p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative Elements -->
+  <div
+    class="absolute top-10 left-10 w-20 h-20 bg-primary-200 rounded-full opacity-30 animate-pulse"
+  ></div>
+  <div
+    class="absolute bottom-10 right-10 w-32 h-32 bg-primary-100 rounded-full opacity-20 animate-pulse"
+  ></div>
+</section>
+
+<!-- Country Information Section -->
+
+{% endblock %}

@@ -1,0 +1,9 @@
+<svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="100" fill="#7C3AED" rx="8"/>
+  <text x="100" y="25" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Сеченов</text>
+  <text x="100" y="45" text-anchor="middle" fill="#E9D5FF" font-family="Arial, sans-serif" font-size="10">Medical University</text>
+  <text x="100" y="60" text-anchor="middle" fill="#E9D5FF" font-family="Arial, sans-serif" font-size="9">First Moscow State</text>
+  <text x="100" y="75" text-anchor="middle" fill="#E9D5FF" font-family="Arial, sans-serif" font-size="9">Medical University</text>
+  <circle cx="30" cy="30" r="15" fill="#E9D5FF"/>
+  <text x="30" y="35" text-anchor="middle" fill="#7C3AED" font-family="Arial, sans-serif" font-size="12" font-weight="bold">S</text>
+</svg>

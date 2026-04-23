@@ -1,0 +1,113 @@
+<!-- Testimonials Section -->
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="py-20 relative overflow-hidden">
+  <!-- Background with Gradient -->
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700"
+  ></div>
+
+  <!-- Decorative Elements -->
+  <div
+    class="absolute top-20 left-10 w-32 h-32 bg-accent-400 rounded-full opacity-10 blur-2xl animate-pulse"
+  ></div>
+  <div
+    class="absolute bottom-20 right-20 w-40 h-40 bg-accent-300 rounded-full opacity-15 blur-3xl float-animation"
+  ></div>
+  <div
+    class="absolute top-1/2 right-10 w-24 h-24 bg-white rounded-full opacity-5 blur-xl"
+  ></div>
+
+  <!-- Pattern Overlay -->
+  <div class="absolute inset-0 opacity-5">
+    <div
+      class="absolute inset-0"
+      style="
+        background-image:
+          radial-gradient(circle at 25% 25%, white 2px, transparent 2px),
+          radial-gradient(circle at 75% 75%, white 2px, transparent 2px);
+        background-size: 50px 50px;
+      "
+    ></div>
+  </div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+        {{ translations.testimonials_title|default:"Tələbə" }}
+        <span class="text-accent-400"
+          >{{ translations.testimonials_reviews|default:"Rəyləri" }}</span
+        >
+      </h2>
+      <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+        {{ translations.testimonials_description|default:"Tələbələrimizin BIG TIME Education haqqında dedikləri" }}
+      </p>
+    </div>
+
+    {% if testimonials %}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for testimonial in testimonials %}
+      <div
+        class="bg-white/95 backdrop-blur-sm p-8 rounded-2xl card-shine shadow-xl border border-white/20 transition-shadow duration-300 hover:shadow-2xl"
+      >
+        <div class="flex items-center mb-6">
+          {% if testimonial.image %}
+          <img
+            src="{{ testimonial.image.url }}"
+            alt="{{ testimonial|get_field_by_language:'student_name' }}"
+            class="w-16 h-16 rounded-full object-cover mr-4"
+          />
+          {% else %}
+          <div
+            class="w-16 h-16 rounded-full bg-primary-100 flex items-center justify-center mr-4"
+          >
+            <i class="fas fa-user text-primary-600 text-xl"></i>
+          </div>
+          {% endif %}
+          <div>
+            <h4 class="font-bold text-primary-700">
+              {{ testimonial|get_field_by_language:'student_name' }}
+            </h4>
+            <p class="text-gray-600 text-sm">
+              {{ testimonial|get_field_by_language:'university' }}
+            </p>
+            <div class="flex text-yellow-400 text-sm mt-1">
+              {% for i in "12345"|make_list %} {% if forloop.counter <= testimonial.rating %}
+              <i class="fas fa-star"></i>
+              {% else %}
+              <i class="far fa-star"></i>
+              {% endif %} {% endfor %}
+            </div>
+          </div>
+        </div>
+        <p class="text-gray-700 italic">
+          "{{ testimonial|get_field_by_language:'review' }}"
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- View All Button -->
+    {% if total_testimonials > 6 %}
+    <div class="text-center mt-12">
+      <a
+        href="{% url 'about:testimonials' %}"
+        class="inline-flex items-center px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-xl transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+      >
+        <span
+          >{{ translations.view_all_testimonials|default:"Bütün rəylər" }}</span
+        >
+        <i class="fas fa-arrow-right ml-3"></i>
+      </a>
+    </div>
+    {% endif %} {% else %}
+    <!-- Fallback content if no testimonials -->
+    <div class="text-center text-white">
+      <p class="text-xl">
+        {{ translations.testimonials_loading|default:"Tələbə rəyləri yüklənir..." }}
+      </p>
+    </div>
+    {% endif %}
+
+    <!-- Statistics -->
+  </div>
+</section>

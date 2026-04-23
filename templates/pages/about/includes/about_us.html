@@ -1,0 +1,124 @@
+<!-- About Us Section -->
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left Content -->
+      <div>
+        <h2 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+          {{ translations.about_our|default:"Bizim" }}
+          <span class="text-accent-500"
+            >{{ translations.about_story|default:"Hekayəmiz" }}</span
+          >
+        </h2>
+        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+          {{ translations.about_story_description|default:"BIG TIME Education 2009-cu ildə Azərbaycanda xaricdə təhsil sahəsində fəaliyyətə başlamışdır. 15 il ərzində minlərlə gəncin xaricdə keyfiyyətli təhsil alması üçün köprü rolunu oynamışıq." }}
+        </p>
+
+        <!-- Features -->
+        <div class="space-y-4">
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-12 h-12 bg-primary-700 rounded-full flex items-center justify-center"
+            >
+              <i class="fas fa-check text-white text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-primary-700">
+                {{ translations.about_professional_team|default:"Peşəkar komanda" }}
+              </h3>
+              <p class="text-gray-600">
+                {{ translations.about_professional_team_desc|default:"Təcrübəli məsləhətçilər və təhsil ekspertləri" }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center"
+            >
+              <i class="fas fa-globe text-primary-900 text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-primary-700">
+                {{ translations.about_international_network|default:"Beynəlxalq şəbəkə" }}
+              </h3>
+              <p class="text-gray-600">
+                {{ translations.about_international_network_desc|default:"Dünya universitetləri ilə güclü əlaqələr" }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-12 h-12 bg-primary-700 rounded-full flex items-center justify-center"
+            >
+              <i class="fas fa-heart text-white text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-primary-700">
+                {{ translations.about_individual_approach|default:"Fərdi yanaşma" }}
+              </h3>
+              <p class="text-gray-600">
+                {{ translations.about_individual_approach_desc|default:"Hər tələbəyə xüsusi diqqət və dəstək" }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="relative">
+        <img
+          src="{% static 'img/herro2.jpg' %}"
+          alt="BIG TIME Education Ofis"
+          class="w-full h-auto rounded-2xl shadow-2xl hover-lift"
+        />
+        <div
+          class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent-400 rounded-full opacity-20 float-animation"
+        ></div>
+        <div
+          class="absolute -top-6 -right-6 w-24 h-24 bg-primary-700 rounded-full opacity-20 float-animation"
+          style="animation-delay: 1s"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Mission -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg hover-lift">
+        <div
+          class="w-16 h-16 bg-primary-700 rounded-full flex items-center justify-center mx-auto mb-6"
+        >
+          <i class="fas fa-bullseye text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-primary-700 mb-4 text-center">
+          {{ translations.about_mission_title|default:"Missiyamız" }}
+        </h3>
+        <p class="text-gray-600 text-center leading-relaxed">
+          {{ translations.about_mission_description|default:"Azərbaycan gənclərinin dünya standartlarında təhsil alması və beynəlxalq səviyyədə rəqabətədavamlı mütəxəssislər kimi yetişməsi üçün ən yaxşı imkanları yaratmaq." }}
+        </p>
+      </div>
+
+      <!-- Vision -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg hover-lift">
+        <div
+          class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6"
+        >
+          <i class="fas fa-eye text-2xl text-primary-900"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-primary-700 mb-4 text-center">
+          {{ translations.about_vision_title|default:"Vizyonumuz" }}
+        </h3>
+        <p class="text-gray-600 text-center leading-relaxed">
+          {{ translations.about_vision_description|default:"Xaricdə təhsil sahəsində Azərbaycanın aparıcı və ən etibarlı təşkilatı olmaq, regionda təhsil keyfiyyətinin yüksəldilməsinə töhfə vermək." }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

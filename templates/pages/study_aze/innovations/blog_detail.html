@@ -1,0 +1,235 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% load translation_tags %} {% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+<article class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Article Header -->
+    <div class="max-w-4xl mx-auto mb-12">
+      <!-- Featured Image -->
+      {% if news.image %}
+      <div
+        class="aspect-[16/9] relative overflow-hidden rounded-2xl mb-8 shadow-2xl"
+      >
+        <img
+          src="{{ news.image.url }}"
+          alt="{{ news|get_field_by_language:'title' }}"
+          class="w-full h-full object-cover"
+        />
+        <!-- Overlay with gradient -->
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+        ></div>
+
+        <!-- Featured badge -->
+        {% if news.is_featured %}
+        <div
+          class="absolute top-6 right-6 bg-accent-500 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg"
+        >
+          <i class="fas fa-star mr-2"></i>
+          {{ translations.featured_news|default:"Seçilmiş Xəbər" }}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Article Meta -->
+      <div class="flex flex-wrap items-center gap-4 text-gray-600 mb-6">
+        <div class="flex items-center">
+          <i class="fas fa-calendar text-primary-500 mr-2"></i>
+          <span
+            >{{ translations.news_published_on|default:"Dərc tarixi" }}: {{ news.published_date|date:"d F Y" }}</span
+          >
+        </div>
+      </div>
+
+      <!-- Article Title -->
+      <h1
+        class="text-4xl md:text-5xl font-bold text-primary-900 mb-6 leading-tight"
+      >
+        {{ news|get_field_by_language:"title" }}
+      </h1>
+
+      <!-- Article Description -->
+      {% if news.description_az or news.description_en or news.description_ru %}
+      <div
+        class="text-xl text-gray-700 leading-relaxed mb-8 p-6 bg-gray-50 rounded-xl border-l-4 border-primary-500"
+      >
+        {{ news|get_field_by_language:"description" }}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Article Content -->
+    <div class="max-w-4xl mx-auto">
+      <div class="prose prose-lg max-w-none">
+        {% if news.content_az or news.content_en or news.content_ru %} {{ news|get_field_by_language:"content"|safe }} {% else %}
+        <div class="bg-gray-50 rounded-xl p-8 text-center">
+          <i class="fas fa-info-circle text-gray-400 text-4xl mb-4"></i>
+          <h3 class="text-lg font-semibold text-gray-600 mb-2">
+            {{ translations.content_preparing|default:"Məzmun hazırlanır" }}
+          </h3>
+          <p class="text-gray-500">
+            {{ translations.news_content_coming_soon|default:"Xəbər məzmunu tezliklə əlavə ediləcək" }}
+          </p>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Article Footer -->
+      <div class="mt-12 pt-8 border-t border-gray-200">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- Share buttons -->
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-600 font-semibold"
+              >{{ translations.news_share|default:"Paylaş" }}:</span
+            >
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+              title="{{ translations.share_facebook|default:'Facebook-da paylaş' }}"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ news|get_field_by_language:'title' }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-sky-500 text-white rounded-full hover:bg-sky-600 transition-colors"
+              title="{{ translations.share_twitter|default:'Twitter-də paylaş' }}"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-blue-700 text-white rounded-full hover:bg-blue-800 transition-colors"
+              title="{{ translations.share_linkedin|default:'LinkedIn-də paylaş' }}"
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a
+              href="https://wa.me/?text={{ news|get_field_by_language:'title' }} {{ request.build_absolute_uri }}"
+              target="_blank"
+              class="flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors"
+              title="{{ translations.share_whatsapp|default:'WhatsApp-da paylaş' }}"
+            >
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <!-- Back to news -->
+          <a
+            href="{% url 'study_aze:innovations' %}"
+            class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors"
+          >
+            <i class="fas fa-arrow-left mr-2"></i>
+            {{ translations.news_back_to_list|default:"Xəbərlər siyahısına qayıt" }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="max-w-4xl mx-auto mt-16">
+      <div
+        class="bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl p-8 text-white text-center shadow-2xl"
+      >
+        <div class="max-w-2xl mx-auto">
+          <i class="fas fa-headset text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-4">
+            {{ translations.have_question|default:"Sualınız var?" }}
+          </h3>
+          <p class="text-accent-100 mb-6">
+            {{ translations.education_innovations_contact_description|default:"Təhsil sahəsindəki yeniliklər haqqında ətraflı məlumat üçün bizimlə əlaqə saxlayın." }}
+          </p>
+          <button
+            onclick="openApplyModal()"
+            class="bg-white text-accent-600 font-bold px-8 py-3 rounded-lg hover:bg-accent-50 transition-colors"
+          >
+            <i class="fas fa-phone mr-2"></i>
+            {{ translations.contact_us|default:"Bizimlə əlaqə" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+{% endblock %} {% block extra_css %}
+<style>
+  .prose {
+    color: #374151;
+    line-height: 1.8;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    color: #1f2937;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose h2 {
+    font-size: 1.75rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+  }
+
+  .prose h3 {
+    font-size: 1.5rem;
+    color: #2563eb;
+  }
+
+  .prose h4 {
+    font-size: 1.25rem;
+  }
+
+  .prose p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin-bottom: 1.5rem;
+    padding-left: 2rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.75rem;
+  }
+
+  .prose strong {
+    color: #1f2937;
+    font-weight: 600;
+  }
+
+  .prose blockquote {
+    border-left: 4px solid #2563eb;
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: #4b5563;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .prose img {
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    margin: 2rem 0;
+  }
+
+  .prose a {
+    color: #2563eb;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  .prose a:hover {
+    color: #1d4ed8;
+  }
+</style>
+{% endblock %}

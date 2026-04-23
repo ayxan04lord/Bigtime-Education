@@ -1,0 +1,126 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+<!-- FAQ Section -->
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+        {{ translations.faq_title|default:"Tez-tez verilən" }}
+        <span class="text-accent-500"
+          >{{ translations.word_questions|default:"suallar" }}</span
+        >
+      </h1>
+    </div>
+
+    {% if faqs %}
+    <div class="max-w-4xl mx-auto">
+      <div class="space-y-4">
+        {% for faq in faqs %}
+        <!-- FAQ Item {{ forloop.counter }} -->
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <button
+            onclick="toggleFAQ('faq{{ forloop.counter }}')"
+            class="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition"
+          >
+            <h3 class="text-lg font-bold text-primary-700">
+              {{ faq|get_field_by_language:'question' }}
+            </h3>
+            <i
+              id="faq{{ forloop.counter }}-icon"
+              class="fas fa-chevron-down text-primary-700 transition"
+            ></i>
+          </button>
+          <div id="faq{{ forloop.counter }}" class="hidden px-6 pb-6">
+            <div class="text-gray-600 leading-relaxed">
+              {{ faq|get_field_by_language:'answer'|linebreaks }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <!-- Fallback content if no FAQs -->
+    <div class="text-center text-gray-600">
+      <p class="text-xl">
+        {{ translations.content_coming_soon|default:"FAQ-lar yüklənir..." }}
+      </p>
+    </div>
+    {% endif %}
+
+    <!-- Contact CTA -->
+    <div class="mt-16 text-center">
+      <div class="bg-white p-8 rounded-2xl shadow-lg max-w-2xl mx-auto">
+        <h3 class="text-2xl font-bold text-primary-700 mb-4">
+          {{ translations.cta_question|default:"Sualınız Cavabsız Qaldı?" }}
+        </h3>
+        <p class="text-gray-600 mb-6">
+          {{ translations.cta_contact_desc|default:"Bizə yazın və 24 saat ərzində cavab alın" }}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="tel:+994501234567"
+            class="inline-flex items-center justify-center space-x-2 bg-primary-700 hover:bg-primary-800 text-white font-bold px-6 py-3 rounded-lg transition hover-scale"
+          >
+            <i class="fas fa-phone"></i>
+            <span>{{ translations.btn_call|default:"Zəng Edin" }}</span>
+          </a>
+          <a
+            href="https://wa.me/994501234567"
+            class="inline-flex items-center justify-center space-x-2 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-lg transition hover-scale"
+          >
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href="{% url 'contact:index' %}"
+            class="inline-flex items-center justify-center space-x-2 bg-accent-500 hover:bg-accent-600 text-white font-bold px-6 py-3 rounded-lg transition hover-scale"
+          >
+            <i class="fas fa-envelope"></i>
+            <span>{{ translations.nav_contact|default:"Əlaqə" }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script>
+  function toggleFAQ(faqId) {
+    const faqContent = document.getElementById(faqId);
+    const faqIcon = document.getElementById(faqId + "-icon");
+
+    if (faqContent.classList.contains("hidden")) {
+      // Close all other FAQs
+      document.querySelectorAll("[id^='faq'][id$='']").forEach((faq) => {
+        if (
+          faq.id !== faqId &&
+          faq.id.includes("faq") &&
+          !faq.id.includes("-icon")
+        ) {
+          faq.classList.add("hidden");
+          const iconId = faq.id + "-icon";
+          const icon = document.getElementById(iconId);
+          if (icon) {
+            // Bağlı vəziyyət - aşağı ox
+            icon.classList.remove("fa-chevron-up");
+            icon.classList.add("fa-chevron-down");
+          }
+        }
+      });
+
+      // Open current FAQ
+      faqContent.classList.remove("hidden");
+      // Açıq vəziyyət - yuxarı ox
+      faqIcon.classList.remove("fa-chevron-down");
+      faqIcon.classList.add("fa-chevron-up");
+    } else {
+      // Close current FAQ
+      faqContent.classList.add("hidden");
+      // Bağlı vəziyyət - aşağı ox
+      faqIcon.classList.remove("fa-chevron-up");
+      faqIcon.classList.add("fa-chevron-down");
+    }
+  }
+</script>
+{% endblock %}

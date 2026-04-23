@@ -1,0 +1,148 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% block title %}{{ page_title }}{% endblock %} {% block meta_description %}{{ meta_description }}{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+{% include 'includes/breadcrumb.html' %}
+
+<!-- Partner News Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">
+        {{ translations.title_partners_news|default:"Partnyorlar Xəbərləri" }}
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {% trans "Partnyorlarımızdan ən son xəbərlər və yeniliklər" %}
+      </p>
+    </div>
+
+    <!-- News Grid -->
+    {% if news %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for article in news %}
+      <article
+        class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+      >
+        <!-- Article Image -->
+        {% if article.image %}
+        <div class="h-48 bg-gray-100">
+          <img
+            src="{{ article.image.url }}"
+            alt="{{ article.title }}"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        {% endif %}
+
+        <!-- Article Content -->
+        <div class="p-6">
+          <div class="flex items-center text-sm text-gray-500 mb-3">
+            <i class="fas fa-calendar-alt mr-2"></i>
+            <time datetime="{{ article.created_at|date:'Y-m-d' }}">
+              {{ article.created_at|date:'d.m.Y' }}
+            </time>
+            {% if article.partner %}
+            <span class="mx-2">•</span>
+            <span class="text-primary-600">{{ article.partner.name }}</span>
+            {% endif %}
+          </div>
+
+          <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+            {{ article.title }}
+          </h3>
+
+          <p class="text-gray-600 mb-4 line-clamp-3">
+            {{ article.excerpt|default:article.content|truncatewords:25 }}
+          </p>
+
+          <a
+            href="{{ article.get_absolute_url }}"
+            class="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium"
+          >
+            {% trans "Ətraflı oxu" %}
+            <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div class="flex justify-center mt-12">
+      <nav class="flex items-center space-x-2">
+        {% if page_obj.has_previous %}
+        <a
+          href="?page={{ page_obj.previous_page_number }}"
+          class="px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </a>
+        {% endif %} {% for num in page_obj.paginator.page_range %} {% if page_obj.number == num %}
+        <span class="px-4 py-2 bg-primary-600 text-white rounded-lg"
+          >{{ num }}</span
+        >
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3'
+        %}
+        <a
+          href="?page={{ num }}"
+          class="px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          {{ num }}
+        </a>
+        {% endif %} {% endfor %} {% if page_obj.has_next %}
+        <a
+          href="?page={{ page_obj.next_page_number }}"
+          class="px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          <i class="fas fa-chevron-right"></i>
+        </a>
+        {% endif %}
+      </nav>
+    </div>
+    {% endif %} {% else %}
+    <!-- No News Message -->
+    <div class="text-center py-16">
+      <div class="max-w-md mx-auto">
+        <i class="fas fa-newspaper text-6xl text-gray-300 mb-6"></i>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">
+          {% trans "Hələlik xəbər əlavə edilməyib" %}
+        </h3>
+        <p class="text-gray-600 mb-8">
+          {% trans "Partnyorlarımızdan yeni xəbərlər tezliklə əlavə ediləcək" %}
+        </p>
+        <a
+          href="{% url 'home:partners' %}"
+          class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors duration-300"
+        >
+          {% trans "Partnyorları görün" %}
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Related Partners Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        {% trans "Partnyorlarımız" %}
+      </h2>
+      <p class="text-gray-600">
+        {% trans "Bizimlə əməkdaşlıq edən təhsil müəssisələri" %}
+      </p>
+    </div>
+
+    <div class="flex justify-center">
+      <a
+        href="{% url 'home:partners' %}"
+        class="inline-block bg-primary-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors duration-300"
+      >
+        {% trans "Bütün partnyorları görün" %}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

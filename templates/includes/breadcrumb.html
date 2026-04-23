@@ -1,0 +1,57 @@
+{% load static %}
+{% load multilingual_tags %}
+<!-- Breadcrumb Hero Component -->
+<section class="relative py-16 bg-gray-200 overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+        <img src="{% static 'img/herro2.jpg' %}" alt="Background" class="w-full h-full object-cover opacity-15">
+        <div class="absolute inset-0 bg-gray-100/50"></div>
+    </div>
+    
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.1"><circle cx="30" cy="30" r="2"/></g></svg>');"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 relative z-10">
+        <div class=" text-gray-800">
+            <!-- Page Title -->
+            <h1 class="text-4xl md:text-5xl font-black mb-8 animate-fade-in-up">
+                {% if page_title %}
+                    {{ page_title }}
+                {% else %}
+                    {% for item in breadcrumb_items %}
+                        {% if forloop.last %}{{ item.title }}{% endif %}
+                    {% endfor %}
+                {% endif %}
+            </h1>
+            
+            <!-- Breadcrumb Navigation -->
+            <nav aria-label="Breadcrumb" class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                <ol class="flex  space-x-2 text-sm">
+                    <!-- Home Link -->
+                    <li>
+                        <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-800 transition flex items-center">
+                            <i class="fas fa-home mr-2"></i>
+                            {{ translations.breadcrumb_home|default:"Ana Səhifə" }}
+                        </a>
+                    </li>
+                    
+                    <!-- Dynamic Breadcrumb Items -->
+                    {% for item in breadcrumb_items %}
+                        <li class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-500 mx-2"></i>
+                            {% if item.url and not forloop.last %}
+                                <a href="{{ item.url }}" class="text-gray-600 hover:text-gray-800 transition">
+                                    {{ item.title }}
+                                </a>
+                            {% else %}
+                                <span class="text-gray-800 font-semibold">{{ item.title }}</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>

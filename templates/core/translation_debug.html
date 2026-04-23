@@ -1,0 +1,44 @@
+{% if translations %}
+<div
+  class="fixed bottom-4 right-4 bg-gray-800 text-white p-4 rounded-lg shadow-lg max-w-md max-h-96 overflow-y-auto z-50"
+  style="display: none"
+  id="translation-debug"
+>
+  <div class="flex justify-between items-center mb-2">
+    <h4 class="font-bold">Tərcümələr (Debug)</h4>
+    <button
+      onclick="
+        document.getElementById('translation-debug').style.display = 'none'
+      "
+      class="text-gray-400 hover:text-white"
+    >
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="space-y-2 text-sm">
+    {% for translation in translations %}
+    <div class="border-b border-gray-600 pb-1">
+      <div class="font-semibold text-blue-300">{{ translation.key }}</div>
+      <div class="text-gray-300">{{ translation.category }}</div>
+      <div class="text-xs">
+        <span class="text-green-300">AZ:</span> {{
+        translation.text_az|truncatechars:30 }}<br />
+        <span class="text-yellow-300">EN:</span> {{
+        translation.text_en|truncatechars:30 }}<br />
+        <span class="text-red-300">RU:</span> {{
+        translation.text_ru|truncatechars:30 }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Debug açma düyməsi -->
+<button
+  onclick="document.getElementById('translation-debug').style.display = 'block'"
+  class="fixed bottom-4 left-4 bg-blue-600 text-white p-2 rounded-full shadow-lg z-50"
+  title="Tərcümələri göstər"
+>
+  <i class="fas fa-language"></i>
+</button>
+{% endif %}

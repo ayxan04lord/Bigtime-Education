@@ -1,0 +1,13 @@
+{% extends 'layouts/base.html' %} 
+{% load static %} 
+{% block title %}
+{{ page_title }} - BIG TIME Education{% endblock %} 
+{% block description %}{{ meta_description }}{% endblock %} 
+{% block breadcrumb %} 
+{% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} 
+{% block content %} 
+{% include 'pages/study_aze/universities/includes/state_universities.html' %} 
+{% include 'pages/study_aze/universities/includes/private_universities.html' %} 
+{% comment %} {% include 'pages/study_aze/universities/includes/admission_process.html' %}  {% endcomment %}
+{% comment %} {% include 'pages/study_aze/universities/includes/specialties.html' %}  {% endcomment %}
+{% endblock %}

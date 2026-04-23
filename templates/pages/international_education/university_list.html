@@ -1,0 +1,261 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% block title %}{{page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+<!-- Back Button - Outside Container -->
+<div class="bg-gray-50 py-4">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-end">
+      <a
+        href="{% url 'international_education:country_detail' country_slug %}"
+        class="inline-flex items-center bg-white hover:bg-gray-100 text-gray-700 font-semibold px-4 py-2 rounded-lg shadow-sm transition border"
+      >
+        <i class="fas fa-arrow-left mr-2"></i>
+        {{ translations.btn_back|default:"Geri Qayıt" }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Universities List Section -->
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-4">
+    {% if universities %}
+    <!-- Header with Filters -->
+    <div
+      class="mb-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4"
+    >
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-primary-700">
+          {{ country|get_field_by_language:"name" }} {{ university_type }} {{ translations.edu_universities|default:"Universitetləri" }}
+        </h1>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <select
+          id="sort-select"
+          class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+        >
+          <option value="">
+            {{ translations.filter_sort|default:"Sıralama" }}
+          </option>
+          <option value="name-asc">
+            {{ translations.filter_name_asc|default:"Ad (A-Z)" }}
+          </option>
+          <option value="name-desc">
+            {{ translations.filter_name_desc|default:"Ad (Z-A)" }}
+          </option>
+          <option value="city">
+            {{ translations.filter_city|default:"Şəhər" }}
+          </option>
+          <option value="ranking">
+            {{ translations.filter_ranking|default:"Reytinq" }}
+          </option>
+        </select>
+        <select
+          id="city-filter"
+          class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+        >
+          <option value="">
+            {{ translations.filter_all_cities|default:"Bütün şəhərlər" }}
+          </option>
+          {% for university in universities %} {% if university.city_az %}
+          <option value="{{ university.city_az }}">
+            {{ university.city_az }}
+          </option>
+          {% endif %} {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Universities Grid -->
+    <div class="bg-gray-50 rounded-2xl p-8">
+      <div
+        id="universities-list"
+        class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        {% for university in universities %}
+        <a
+          href="{% url 'international_education:university_detail' country_slug university.slug_az %}"
+          class="university-card bg-white p-6 rounded-xl shadow-sm hover-lift cursor-pointer block transition-transform hover:scale-105"
+          data-name="{{ university.name_az }}"
+          data-city="{{ university.city_az|default:'—' }}"
+          data-ranking="{{ university.qs_ranking|default:'999' }}"
+        >
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-12 h-12 bg-primary-700 rounded-full flex items-center justify-center"
+            >
+              {% if university.logo %}
+              <img
+                src="{{ university.logo.url }}"
+                alt="{{ university.name_az }} logosu"
+                class="w-8 h-8 object-contain"
+              />
+              {% elif university_type == 'Dövlət' %}
+              <i class="fas fa-university text-white"></i>
+              {% else %}
+              <i class="fas fa-graduation-cap text-white"></i>
+              {% endif %}
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-primary-700">
+                {{ university|get_field_by_language:"name" }}
+              </h4>
+            </div>
+          </div>
+
+          <!-- University Stats -->
+
+          <!-- Description -->
+
+          <!-- View Details Button -->
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% else %}
+    <!-- No Universities Found -->
+    <div class="text-center py-16">
+      <div
+        class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-6"
+      >
+        <i class="fas fa-university text-4xl text-gray-400"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-700 mb-4">
+        {{ translations.university_not_found|default:"Universitet Tapılmadı" }}
+      </h3>
+      <p class="text-gray-600 mb-6">
+        {{ country_name }}da {{ university_type|lower }} {{ translations.university_not_added_yet|default:"universitet məlumatı hələ əlavə edilməyib" }}.
+      </p>
+      <a
+        href="{% url 'international_education:country_detail' country_slug %}"
+        class="inline-flex items-center bg-primary-700 hover:bg-primary-800 text-white font-semibold px-6 py-3 rounded-lg transition"
+      >
+        <i class="fas fa-arrow-left mr-2"></i>
+        {{ translations.btn_back|default:"Geri Qayıt" }}
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4 text-center">
+    <h3 class="text-3xl font-bold text-primary-700 mb-4">
+      {{ translations.btn_help_needed|default:"Kömək Lazımdır?" }}
+    </h3>
+    <p class="text-xl text-gray-600 mb-8">
+      {{ translations.university_help_description|default:"Universitet seçimi və qəbul prosesi haqqında məsləhət alın" }}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="{% url 'contact:index' %}"
+        class="inline-flex items-center bg-primary-700 hover:bg-primary-800 text-white font-bold px-8 py-4 rounded-lg transition hover-scale"
+      >
+        <i class="fas fa-phone mr-2"></i>
+        {{ translations.btn_contact_us|default:"Bizimlə Əlaqə" }}
+      </a>
+      {% if site_settings.whatsapp_number %}
+      <a
+        href="https://wa.me/{{ site_settings.whatsapp_number|cut:'+' }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-lg transition hover-scale"
+      >
+        <i class="fab fa-whatsapp mr-2"></i>
+        WhatsApp
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sortSelect = document.getElementById("sort-select");
+    const cityFilter = document.getElementById("city-filter");
+    const universitiesList = document.getElementById("universities-list");
+    const universityCount = document.getElementById("university-count");
+
+    // Get all university cards
+    const allCards = Array.from(document.querySelectorAll(".university-card"));
+
+    function updateDisplay() {
+      const selectedCity = cityFilter.value;
+      const sortBy = sortSelect.value;
+
+      // Start with all cards
+      let filteredCards = [...allCards];
+
+      // Filter by city
+      if (selectedCity) {
+        filteredCards = filteredCards.filter((card) => {
+          return card.getAttribute("data-city") === selectedCity;
+        });
+      }
+
+      // Sort cards
+      if (sortBy) {
+        filteredCards.sort((a, b) => {
+          switch (sortBy) {
+            case "name-asc":
+              return a
+                .getAttribute("data-name")
+                .localeCompare(b.getAttribute("data-name"));
+            case "name-desc":
+              return b
+                .getAttribute("data-name")
+                .localeCompare(a.getAttribute("data-name"));
+            case "city":
+              return a
+                .getAttribute("data-city")
+                .localeCompare(b.getAttribute("data-city"));
+            case "ranking":
+              const rankA = parseInt(a.getAttribute("data-ranking")) || 999;
+              const rankB = parseInt(b.getAttribute("data-ranking")) || 999;
+              return rankA - rankB;
+            default:
+              return 0;
+          }
+        });
+      }
+
+      // Clear the container
+      universitiesList.innerHTML = "";
+
+      // Add filtered and sorted cards
+      filteredCards.forEach((card) => {
+        universitiesList.appendChild(card);
+      });
+
+      // Update count
+      universityCount.textContent = filteredCards.length;
+    }
+
+    // Add event listeners
+    sortSelect.addEventListener("change", updateDisplay);
+    cityFilter.addEventListener("change", updateDisplay);
+
+    // Remove duplicate cities from dropdown
+    const cityOptions = Array.from(cityFilter.options);
+    const uniqueCities = [
+      ...new Set(cityOptions.slice(1).map((option) => option.value)),
+    ];
+
+    // Clear existing options except first one
+    cityFilter.innerHTML =
+      '<option value="">{{ translations.filter_all_cities|default:"Bütün şəhərlər" }}</option>';
+
+    // Add unique cities
+    uniqueCities.forEach((city) => {
+      if (city) {
+        const option = document.createElement("option");
+        option.value = city;
+        option.textContent = city;
+        cityFilter.appendChild(option);
+      }
+    });
+  });
+</script>
+{% endblock %}

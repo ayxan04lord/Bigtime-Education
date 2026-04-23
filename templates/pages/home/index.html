@@ -1,0 +1,138 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+
+    {# CSRF Token for AJAX #}
+    {% csrf_token %}
+
+    {# ===== Home Sections ===== #}
+    {% include "pages/home/includes/hero.html" %}
+    {% include "pages/home/includes/about.html" %}
+    {% include "pages/home/includes/universitetler.html" %}
+    {% include "pages/home/includes/bigtime_news.html" %}
+    {% include "pages/home/includes/maraqlı_news.html" %}
+    {% include "pages/home/includes/gallery.html" %}
+    {% include "pages/home/includes/faq.html" %}
+
+    {# ===== Testimonials ===== #}
+    {% include "pages/about/includes/testimonials.html" %}
+
+    {# ===== Application Section ===== #}
+    {% include "pages/home/includes/application_form.html" %}
+
+    {# ===== Poll Section ===== #}
+    {% include "pages/home/includes/poll.html" %}
+
+    {# ===== Partners & Newsletter ===== #}
+    {% include "pages/home/includes/partners_carousel.html" %}
+    {% include "pages/home/includes/newsletter.html" %}
+
+    {# Contact temporarily disabled #}
+    {# {% include "pages/home/includes/contact.html" %} #}
+
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+    /* ================= HERO GRADIENT ================= */
+    .hero-gradient {
+        background: linear-gradient(
+            135deg,
+            #01008c 0%,
+            #010070 50%,
+            #010054 100%
+        );
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.6s ease-out forwards;
+    }
+
+    .float-animation {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    /* ================= HOVER EFFECTS ================= */
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    .hover-scale {
+        transition: transform 0.3s ease;
+    }
+
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+
+    /* ================= CARD SHINE EFFECT ================= */
+    .card-shine {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-shine::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.5s;
+    }
+
+    .card-shine:hover::before {
+        left: 100%;
+    }
+</style>
+{% endblock %}

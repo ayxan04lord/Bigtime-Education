@@ -1,0 +1,150 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% block title %}{{ page_title }} - BIG TIME Education{% endblock %} {% block description %}{{ meta_description }}{% endblock %} {% block breadcrumb %} {% include 'includes/breadcrumb.html' with breadcrumb_items=breadcrumb_items page_title=page_title %} {% endblock %} {% block content %}
+
+<!-- Work Abroad Main Section -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left Side - Content -->
+      <div>
+        <h1 class="text-4xl md:text-5xl font-black text-primary-700 mb-6">
+          {{ translations.work_abroad_title|default:"Xaricdə İş İmkanları" }}
+        </h1>
+        <div class="prose prose-lg max-w-none text-gray-700">
+          <p class="text-xl text-gray-600 mb-6 leading-relaxed">
+            {{ translations.work_abroad_description|default:"Təhsildən sonra xaricdə iş imkanları və karyera perspektivləri haqqında ətraflı məlumat." }}
+          </p>
+
+          <p class="mb-4">
+            {{ translations.work_abroad_full_description|default:"Dünyada ən inkişaf etmiş ölkələrdə iş imkanları, viza prosedurları və karyera perspektivləri barədə məlumat əldə edin. Mühəndislik, tibb, IT, maliyyə və digər sahələrdə beynəlxalq iş təcrübəsi qazanın." }}
+          </p>
+
+          <p class="mb-4">
+            {{ translations.work_abroad_countries_description|default:"Hər ölkənin öz xüsusiyyətləri və imkanları var. Sizə uyğun ölkəni seçin və ətraflı məlumat əldə edin." }}
+          </p>
+
+          <div class="mt-8">
+            <h3 class="text-2xl font-bold text-primary-700 mb-4">
+              {{ translations.work_abroad_why_title|default:"Niyə Xaricdə İş?"}}
+            </h3>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                <span
+                  >{{ translations.work_abroad_benefit_1|default:"Yüksək maaş və yaşayış standartları" }}</span
+                >
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                <span
+                  >{{ translations.work_abroad_benefit_2|default:"Beynəlxalq təcrübə və şəbəkə qurmaq" }}</span
+                >
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                <span
+                  >{{ translations.work_abroad_benefit_3|default:"Karyera inkişafı imkanları" }}</span
+                >
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                <span
+                  >{{ translations.work_abroad_benefit_4|default:"Yeni mədəniyyət və dil öyrənmək" }}</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Image -->
+      <div>
+        <div
+          class="bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl p-8"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            alt="Xaricdə İş İmkanları"
+            class="w-full h-auto rounded-xl shadow-lg"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Countries Section -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-700 mb-4">
+        {{ translations.work_abroad_countries_title|default:"Ölkələr üzrə İş İmkanları" }}
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {{ translations.work_abroad_countries_description|default:"Hər ölkənin öz xüsusiyyətləri və imkanları var. Sizə uyğun ölkəni seçin və ətraflı məlumat əldə edin." }}
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for country in nav_countries %}
+      <a
+        href="{% url 'work_abroad:country_detail' country.slug_az %}"
+        class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 hover:scale-105 group"
+      >
+        <div class="flex items-center space-x-4 mb-4">
+          {% if country.flag_emoji %}
+          <img
+            src="https://flagcdn.com/w40/{{ country.flag_emoji }}.png"
+            alt="{{ country.name_az }} bayrağı"
+            class="w-12 h-9 object-cover rounded-sm shadow-sm"
+          />
+          {% else %}
+          <div
+            class="w-12 h-9 bg-gray-200 rounded-sm flex items-center justify-center"
+          >
+            <i class="fas fa-flag text-gray-400"></i>
+          </div>
+          {% endif %}
+          <div>
+            <h3
+              class="text-xl font-bold text-primary-700 group-hover:text-primary-800"
+            >
+              {% get_current_language as current_lang %} {% if current_lang == 'az' %} {{ country|get_field_by_language:"name"|add_locative_suffix }} İş {% else %} {{ translations.work_in|default:"Work in" }} {{ country|get_field_by_language:"name" }} {% endif %}
+            </h3>
+            <p class="text-gray-600 text-sm">
+              {{ translations.work_abroad_opportunities_requirements|default:"İş imkanları və tələblər" }}
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <span
+            class="inline-flex items-center text-primary-700 font-semibold text-sm group-hover:text-primary-800"
+          >
+            {{ translations.work_abroad_view_details|default:"Ətraflı Bax" }}
+            <i
+              class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+            ></i>
+          </span>
+        </div>
+      </a>
+      {% empty %}
+      <div class="col-span-full text-center py-12">
+        <div
+          class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-6"
+        >
+          <i class="fas fa-briefcase text-4xl text-gray-400"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-4">
+          {{ translations.work_abroad_no_countries|default:"Hələlik Ölkə Yoxdur" }}
+        </h3>
+        <p class="text-gray-600">
+          {{ translations.work_abroad_countries_coming_soon|default:"Tezliklə ölkələr əlavə ediləcək." }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

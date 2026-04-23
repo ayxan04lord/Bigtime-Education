@@ -1,0 +1,145 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-23 12:00+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/pages/home/includes/about.html
+msgid "Çoxdilli Dəstək Nümunəsi"
+msgstr "Multilingual Support Example"
+
+#: templates/pages/home/includes/about.html
+msgid "Bu yazılar locale qovluğundakı .po fayllarından gəlir"
+msgstr "These texts come from .po files in the locale folder"
+
+#: templates/pages/home/includes/about.html
+msgid "Başlıq:"
+msgstr "Title:"
+
+#: templates/pages/home/includes/about.html
+msgid "Xaricdə Təhsil Üçün Ən Yaxşı Seçim"
+msgstr "Best Choice for Education Abroad"
+
+#: templates/pages/home/includes/about.html
+msgid "Alt başlıq:"
+msgstr "Subtitle:"
+
+#: templates/pages/home/includes/about.html
+msgid "Gələcəyinizə investisiya edin"
+msgstr "Invest in your future"
+
+#: templates/pages/home/includes/about.html
+msgid "Düymə:"
+msgstr "Button:"
+
+#: templates/pages/home/includes/about.html
+msgid "Daha Ətraflı"
+msgstr "Learn More"
+
+# Modal translations
+#: templates/includes/modals.html
+msgid "Onlayn Müraciət"
+msgstr "Online Application"
+
+#: templates/includes/modals.html
+msgid "Müraciət formasını doldurun, biz sizinlə əlaqə saxlayaq"
+msgstr "Fill out the application form, we will contact you"
+
+#: templates/includes/modals.html
+msgid "Ad və Soyad"
+msgstr "Full Name"
+
+#: templates/includes/modals.html
+msgid "Adınız və soyadınız"
+msgstr "Your name and surname"
+
+#: templates/includes/modals.html
+msgid "Telefon"
+msgstr "Phone"
+
+#: templates/includes/modals.html
+msgid "+994 XX XXX XX XX"
+msgstr "+994 XX XXX XX XX"
+
+#: templates/includes/modals.html
+msgid "Email"
+msgstr "Email"
+
+#: templates/includes/modals.html
+msgid "email@example.com"
+msgstr "email@example.com"
+
+#: templates/includes/modals.html
+msgid "Şəxsi məlumatlarımın"
+msgstr "I agree to the processing of my personal data"
+
+#: templates/includes/modals.html
+msgid "işlənməsinə razıyam"
+msgstr ""
+
+#: templates/includes/modals.html
+msgid "və xidmət şərtlərini qəbul edirəm."
+msgstr "and accept the terms of service."
+
+#: templates/includes/modals.html
+msgid "Müraciət Et"
+msgstr "Apply"
+
+#: templates/includes/modals.html
+msgid "Məlumatlarınız təhlükəsiz şəkildə qorunur"
+msgstr "Your data is securely protected"
+
+#: templates/includes/modals.html
+msgid "BIG TIME AI Köməkçi"
+msgstr "BIG TIME AI Assistant"
+
+#: templates/includes/modals.html
+msgid "Onlayn"
+msgstr "Online"
+
+#: templates/includes/modals.html
+msgid "Salam! Mən BIG TIME Education AI köməkçisiyəm. Təhsil xidmətlərimiz haqqında hər hansı sualınız varsa, mənə yaza bilərsiniz! 🎓"
+msgstr "Hello! I am BIG TIME Education AI assistant. If you have any questions about our educational services, feel free to write to me! 🎓"
+
+#: templates/includes/modals.html
+msgid "Sualınızı yazın..."
+msgstr "Write your question..."
+
+#: templates/includes/modals.html
+msgid "Rusiyada təhsil haqqında məlumat"
+msgstr "Information about education in Russia"
+
+#: templates/includes/modals.html
+msgid "Rusiyada təhsil"
+msgstr "Education in Russia"
+
+#: templates/includes/modals.html
+msgid "Qəbul şərtləri nələrdir?"
+msgstr "What are the admission requirements?"
+
+#: templates/includes/modals.html
+msgid "Qəbul şərtləri"
+msgstr "Admission requirements"
+
+#: templates/includes/modals.html
+msgid "Ausbildung proqramları"
+msgstr "Ausbildung programs"
+
+#: templates/includes/modals.html
+msgid "Ausbildung"
+msgstr "Ausbildung"
+msgstr "Learn More"

@@ -1,0 +1,31 @@
+{% load multilingual_tags %} {% load translation_tags %}
+<section id="newsletter" class="py-16 bg-accent-500 animate-on-scroll">
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <h3 class="text-3xl md:text-4xl font-bold text-primary-900 mb-4">
+        {{ translations.newsletter_title|default:"Yeniliklərdən xəbərdar olun!" }}
+      </h3>
+      <p class="text-lg text-primary-800 mb-8">
+        {{ translations.newsletter_description|default:"Universitetlərə qəbul tarixləri və xüsusi endirimlər haqqında məlumat alın" }}
+      </p>
+      <form
+        onsubmit="subscribeNewsletter(event)"
+        class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto"
+      >
+        <input
+          type="email"
+          required
+          placeholder="{{ translations.newsletter_email_placeholder|default:'E-mail' }}"
+          class="flex-1 px-6 py-4 rounded-lg text-gray-700 focus:outline-none focus:ring-4 focus:ring-primary-600 transition"
+        />
+        <button
+          type="submit"
+          class="bg-primary-700 hover:bg-primary-800 text-white font-bold px-8 py-4 rounded-lg transition shadow-xl hover:shadow-2xl hover-scale"
+        >
+          <i class="fas fa-envelope mr-2" aria-hidden="true"></i>
+          {{ translations.newsletter_subscribe|default:"Abunə Ol" }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

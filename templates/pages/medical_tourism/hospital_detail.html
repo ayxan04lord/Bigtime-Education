@@ -1,0 +1,176 @@
+{% extends "layouts/base.html" %} {% load static %} {% load multilingual_tags %} {% block title %}{{ hospital|localize:'name' }} - {{ block.super }}{% endblock %}
+{% block content %}
+<!-- Breadcrumb -->
+<section class="bg-gray-100 py-4">
+  <div class="container mx-auto px-4">
+    <nav class="flex" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a
+            href="{% url 'home:index' %}"
+            class="text-gray-700 hover:text-primary-700"
+          >
+            <i class="fas fa-home mr-2"></i>Ana Səhifə
+          </a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+            <a
+              href="{% url 'medical_tourism:index' %}"
+              class="text-gray-700 hover:text-primary-700"
+            >
+              Tibbi Turizm
+            </a>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+            <a
+              href="{{ hospital.country.get_absolute_url }}"
+              class="text-gray-700 hover:text-primary-700"
+            >
+              {{ hospital.country|localize:'name' }}
+            </a>
+          </div>
+        </li>
+        <li aria-current="page">
+          <div class="flex items-center">
+            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+            <span class="text-gray-500">{{ hospital|localize:'name' }}</span>
+          </div>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Hospital Detail -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-5xl mx-auto">
+      <!-- Header -->
+      <div class="mb-8">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="bg-accent-500 text-white rounded-full p-4">
+            <i class="fas fa-hospital text-3xl"></i>
+          </div>
+          <div>
+            <h1 class="text-3xl md:text-4xl font-bold text-primary-700">
+              {{ hospital|localize:'name' }}
+            </h1>
+            <div class="flex items-center space-x-2 mt-2">
+              {% if hospital.country.flag_emoji %}
+              <img
+                src="https://flagcdn.com/w40/{{ hospital.country.flag_emoji }}.png"
+                alt="{{ hospital.country|localize:'name' }}"
+                class="w-6 h-4 object-cover rounded"
+              />
+              {% endif %}
+              <span class="text-gray-600 font-semibold"
+                >{{ hospital.country|localize:'name' }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="mb-8 rounded-xl overflow-hidden shadow-lg">
+        <img
+          src="{{ hospital.image.url }}"
+          alt="{{ hospital|localize:'name' }}"
+          class="w-full h-96 object-cover"
+        />
+      </div>
+
+      <!-- Contact Info -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        {% if hospital.address %}
+        <div class="bg-gray-50 p-6 rounded-xl">
+          <div class="flex items-start space-x-3">
+            <i class="fas fa-map-marker-alt text-accent-500 text-xl mt-1"></i>
+            <div>
+              <h3 class="font-bold text-gray-800 mb-2">Ünvan</h3>
+              <p class="text-gray-600">{{ hospital.address }}</p>
+            </div>
+          </div>
+        </div>
+        {% endif %} {% if hospital.phone %}
+        <div class="bg-gray-50 p-6 rounded-xl">
+          <div class="flex items-start space-x-3">
+            <i class="fas fa-phone text-accent-500 text-xl mt-1"></i>
+            <div>
+              <h3 class="font-bold text-gray-800 mb-2">Telefon</h3>
+              <a
+                href="tel:{{ hospital.phone }}"
+                class="text-accent-500 hover:text-accent-600"
+              >
+                {{ hospital.phone }}
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endif %} {% if hospital.email %}
+        <div class="bg-gray-50 p-6 rounded-xl">
+          <div class="flex items-start space-x-3">
+            <i class="fas fa-envelope text-accent-500 text-xl mt-1"></i>
+            <div>
+              <h3 class="font-bold text-gray-800 mb-2">Email</h3>
+              <a
+                href="mailto:{{ hospital.email }}"
+                class="text-accent-500 hover:text-accent-600"
+              >
+                {{ hospital.email }}
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endif %} {% if hospital.website %}
+        <div class="bg-gray-50 p-6 rounded-xl">
+          <div class="flex items-start space-x-3">
+            <i class="fas fa-globe text-accent-500 text-xl mt-1"></i>
+            <div>
+              <h3 class="font-bold text-gray-800 mb-2">Vebsayt</h3>
+              <a
+                href="{{ hospital.website }}"
+                target="_blank"
+                class="text-accent-500 hover:text-accent-600"
+              >
+                {{ hospital.website }}
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Description -->
+      <div class="prose max-w-none mb-12">
+        <h2 class="text-2xl font-bold text-primary-700 mb-4">Haqqında</h2>
+        <div class="text-gray-700">
+          {{ hospital|localize:'description'|safe }}
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div
+        class="bg-gradient-to-br from-primary-700 to-accent-500 text-white p-8 rounded-xl text-center"
+      >
+        <h3 class="text-2xl font-bold mb-4">Maraqlandınız?</h3>
+        <p class="text-lg mb-6">
+          Daha ətraflı məlumat üçün bizimlə əlaqə saxlayın
+        </p>
+        <a
+          href="{% url 'contact:index' %}"
+          class="inline-block bg-white text-primary-700 px-8 py-3 rounded-lg hover:bg-gray-100 transition font-semibold"
+        >
+          <i class="fas fa-phone mr-2"></i>
+          Əlaqə
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

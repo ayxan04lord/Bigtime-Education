@@ -1,0 +1,66 @@
+{% load multilingual_tags %} {% load translation_tags %}
+<section id="universities" class="py-20 bg-primary-700 animate-on-scroll">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 text-accent-500">
+        {{ translations.edu_universities|default:"Universitetlər" }}
+      </h2>
+      <p class="text-xl text-gray-200 max-w-2xl mx-auto">
+        {{ translations.universities_description|default:"Dünyanın ən prestijli universitetlərində keyfiyyətli təhsil imkanı" }}
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for university in universities %}
+      <div
+        class="glass rounded-xl p-6 hover:bg-white/20 transition border border-white/20 hover-lift"
+      >
+        <div class="flex items-center mb-4">
+          {% if university.logo %}
+          <img
+            src="{{ university.logo.url }}"
+            alt="{{ university|get_field_by_language:'name' }}"
+            class="w-12 h-12 rounded-lg object-cover mr-4"
+          />
+          {% else %}
+          <i
+            class="fas fa-university text-4xl text-accent-400 mr-4"
+            aria-hidden="true"
+          ></i>
+          {% endif %}
+          <div>
+            <h3 class="text-lg font-bold text-white">
+              {{ university|get_field_by_language:"name" }}
+            </h3>
+            {% if university.country %}
+            <p class="text-gray-300 text-sm">
+              {{ university.country|get_field_by_language:"name" }} - {{ university|get_field_by_language:"city" }}
+            </p>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if university.description_az or university.description_en or university.description_ru %}
+        <h6 class="text-white text-sm mb-4 line-clamp-3">
+          {{university|get_field_by_language:"description"|safe|truncatewords:20}}
+        </h6>
+        {% endif %}
+
+        <a
+          href="{% url 'international_education:university_detail' country_slug=university.country.slug_az university_slug=university.slug_az %}"
+          class="text-accent-400 font-semibold hover:text-accent-300 inline-flex items-center"
+        >
+          {{ translations.btn_learn_more|default:"Ətraflı" }}
+          <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
+        </a>
+      </div>
+      {% empty %}
+      <div class="col-span-full text-center">
+        <p class="text-gray-300 text-lg">
+          {{ translations.no_content_available|default:"Hələlik universitet məlumatı yoxdur." }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

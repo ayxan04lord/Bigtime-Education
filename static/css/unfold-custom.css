@@ -1,0 +1,730 @@
+/* Django Unfold Custom Styles v0.76.0 - Field Fixes */
+
+/* Input field border fixes for v0.76.0 */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+textarea,
+select {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  background-color: #ffffff !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Focus states */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="time"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1) !important;
+  outline: none !important;
+}
+
+/* Unfold specific field containers */
+.field-box input,
+.field-box textarea,
+.field-box select,
+.form-row input,
+.form-row textarea,
+.form-row select {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  background-color: #ffffff !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
+
+.field-box input:focus,
+.field-box textarea:focus,
+.field-box select:focus,
+.form-row input:focus,
+.form-row textarea:focus,
+.form-row select:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1) !important;
+  outline: none !important;
+}
+
+/* Dark mode support for Unfold 0.76.0 */
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="email"],
+[data-theme="dark"] input[type="url"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="tel"],
+[data-theme="dark"] input[type="date"],
+[data-theme="dark"] input[type="datetime-local"],
+[data-theme="dark"] input[type="time"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .field-box input,
+[data-theme="dark"] .field-box textarea,
+[data-theme="dark"] .field-box select,
+[data-theme="dark"] .form-row input,
+[data-theme="dark"] .form-row textarea,
+[data-theme="dark"] .form-row select {
+  border-color: #4b5563 !important;
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] input[type="text"]:focus,
+[data-theme="dark"] input[type="email"]:focus,
+[data-theme="dark"] input[type="url"]:focus,
+[data-theme="dark"] input[type="password"]:focus,
+[data-theme="dark"] input[type="number"]:focus,
+[data-theme="dark"] input[type="tel"]:focus,
+[data-theme="dark"] input[type="date"]:focus,
+[data-theme="dark"] input[type="datetime-local"]:focus,
+[data-theme="dark"] input[type="time"]:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] .field-box input:focus,
+[data-theme="dark"] .field-box textarea:focus,
+[data-theme="dark"] .field-box select:focus,
+[data-theme="dark"] .form-row input:focus,
+[data-theme="dark"] .form-row textarea:focus,
+[data-theme="dark"] .form-row select:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2) !important;
+}
+
+/* Custom theme toggle positioning for 0.76.0 */
+.custom-theme-toggle-v76 {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 99999 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 50% !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s ease !important;
+  font-size: 20px !important;
+}
+
+[data-theme="dark"] .custom-theme-toggle-v76 {
+  background-color: #1f2937 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+
+.custom-theme-toggle-v76:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-theme="dark"] .custom-theme-toggle-v76:hover {
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Form labels */
+label,
+.form-row label,
+.field-box label {
+  font-weight: 500 !important;
+  margin-bottom: 4px !important;
+  display: block !important;
+  color: #374151 !important;
+}
+
+[data-theme="dark"] label,
+[data-theme="dark"] .form-row label,
+[data-theme="dark"] .field-box label {
+  color: #d1d5db !important;
+}
+
+/* Button styling improvements */
+.submit-row input[type="submit"],
+.submit-row .default,
+input[type="submit"],
+button[type="submit"] {
+  background-color: #a855f7 !important;
+  border-color: #a855f7 !important;
+  color: #ffffff !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+.submit-row input[type="submit"]:hover,
+.submit-row .default:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+  background-color: #9333ea !important;
+  border-color: #9333ea !important;
+}
+
+/* Login page improvements for Unfold 0.76.0 */
+.login #container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  min-height: 100vh !important;
+}
+
+.login .form-row {
+  margin-bottom: 16px !important;
+}
+
+.login .form-row input {
+  width: 100% !important;
+  padding: 12px 16px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  font-size: 16px !important;
+}
+
+.login .submit-row {
+  margin-top: 24px !important;
+}
+
+/* Fieldset styling */
+fieldset {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+}
+
+[data-theme="dark"] fieldset {
+  border-color: #4b5563 !important;
+}
+
+fieldset h2,
+.module h2,
+.module caption {
+  background-color: #f9fafb !important;
+  color: #374151 !important;
+  padding: 8px 12px !important;
+  margin: -16px -16px 16px -16px !important;
+  border-radius: 8px 8px 0 0 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="dark"] fieldset h2,
+[data-theme="dark"] .module h2,
+[data-theme="dark"] .module caption {
+  background-color: #374151 !important;
+  color: #ffffff !important;
+}
+
+/* File input styling */
+input[type="file"] {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  background-color: #ffffff !important;
+}
+
+[data-theme="dark"] input[type="file"] {
+  border-color: #4b5563 !important;
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+/* Checkbox and radio styling */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px !important;
+  height: 16px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+}
+
+input[type="radio"] {
+  border-radius: 50% !important;
+}
+
+/* Help text */
+.help,
+.helptext {
+  font-size: 0.875rem !important;
+  color: #6b7280 !important;
+  margin-top: 4px !important;
+}
+
+[data-theme="dark"] .help,
+[data-theme="dark"] .helptext {
+  color: #9ca3af !important;
+}
+
+/* Error styling */
+.errorlist {
+  color: #dc2626 !important;
+  font-size: 0.875rem !important;
+  margin-top: 4px !important;
+}
+
+.errorlist li {
+  list-style: none !important;
+}
+
+/* Required field indicator */
+.required label:after {
+  content: " *";
+  color: #dc2626 !important;
+}
+
+/* Ensure all form elements are visible */
+.form-row,
+.field-box,
+.fieldBox {
+  margin-bottom: 1rem !important;
+  display: block !important;
+}
+
+/* Override any hidden styles */
+input,
+textarea,
+select {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Make sure containers are visible */
+.module,
+.form-row,
+.field-box {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Additional v0.76.0 compatibility */
+.aligned label {
+  float: none !important;
+  width: auto !important;
+  display: block !important;
+}
+
+.aligned .form-row {
+  overflow: visible !important;
+}
+
+/* Ensure proper spacing */
+.form-row {
+  padding: 8px 0 !important;
+  clear: both !important;
+}
+
+.form-row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Enhanced Collapsible Navigation Styling for Unfold 0.76.0 */
+
+/* Navigation group styling */
+.sidebar-navigation .navigation-group {
+  margin-bottom: 8px !important;
+}
+
+.sidebar-navigation .navigation-group-title {
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #6b7280 !important;
+  padding: 8px 16px !important;
+  margin-bottom: 4px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+[data-theme="dark"] .sidebar-navigation .navigation-group-title {
+  color: #9ca3af !important;
+}
+
+.sidebar-navigation .navigation-group-title:hover {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+}
+
+[data-theme="dark"] .sidebar-navigation .navigation-group-title:hover {
+  background-color: #374151 !important;
+  color: #ffffff !important;
+}
+
+/* Collapsible arrow indicator */
+.sidebar-navigation .navigation-group-title::after {
+  content: "▼" !important;
+  font-size: 0.75rem !important;
+  transition: transform 0.2s ease !important;
+  opacity: 0.6 !important;
+}
+
+.sidebar-navigation .navigation-group.collapsed .navigation-group-title::after {
+  transform: rotate(-90deg) !important;
+}
+
+/* Navigation items container */
+.sidebar-navigation .navigation-items {
+  padding-left: 8px !important;
+  border-left: 2px solid #e5e7eb !important;
+  margin-left: 16px !important;
+  transition: all 0.3s ease !important;
+  overflow: hidden !important;
+}
+
+[data-theme="dark"] .sidebar-navigation .navigation-items {
+  border-left-color: #4b5563 !important;
+}
+
+.sidebar-navigation .navigation-group.collapsed .navigation-items {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.sidebar-navigation .navigation-group:not(.collapsed) .navigation-items {
+  max-height: 1000px !important;
+  opacity: 1 !important;
+  margin-bottom: 8px !important;
+}
+
+/* Individual navigation item styling */
+.sidebar-navigation .navigation-item {
+  padding: 6px 12px !important;
+  margin: 2px 0 !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  color: #4b5563 !important;
+  text-decoration: none !important;
+  font-size: 0.875rem !important;
+}
+
+[data-theme="dark"] .sidebar-navigation .navigation-item {
+  color: #d1d5db !important;
+}
+
+.sidebar-navigation .navigation-item:hover {
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
+  transform: translateX(2px) !important;
+}
+
+[data-theme="dark"] .sidebar-navigation .navigation-item:hover {
+  background-color: #374151 !important;
+  color: #ffffff !important;
+}
+
+.sidebar-navigation .navigation-item.active {
+  background-color: #a855f7 !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+/* Icon styling in navigation */
+.sidebar-navigation .navigation-item .icon {
+  margin-right: 8px !important;
+  font-size: 1rem !important;
+  width: 20px !important;
+  text-align: center !important;
+  opacity: 0.8 !important;
+}
+
+.sidebar-navigation .navigation-item:hover .icon,
+.sidebar-navigation .navigation-item.active .icon {
+  opacity: 1 !important;
+}
+
+/* Smooth animations */
+.sidebar-navigation * {
+  transition: all 0.2s ease !important;
+}
+
+/* Search box styling */
+.sidebar-search {
+  margin-bottom: 16px !important;
+  padding: 0 16px !important;
+}
+
+.sidebar-search input {
+  width: 100% !important;
+  padding: 8px 12px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  background-color: #ffffff !important;
+  font-size: 0.875rem !important;
+}
+
+[data-theme="dark"] .sidebar-search input {
+  border-color: #4b5563 !important;
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+.sidebar-search input:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1) !important;
+  outline: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar-navigation .navigation-group-title {
+    font-size: 0.8rem !important;
+    padding: 6px 12px !important;
+  }
+
+  .sidebar-navigation .navigation-item {
+    font-size: 0.8rem !important;
+    padding: 4px 8px !important;
+  }
+
+  .sidebar-navigation .navigation-items {
+    margin-left: 12px !important;
+  }
+}
+
+/* Ensure proper spacing for nested items */
+.sidebar-navigation .navigation-items .navigation-item {
+  position: relative !important;
+}
+
+.sidebar-navigation .navigation-items .navigation-item::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -12px !important;
+  top: 50% !important;
+  width: 8px !important;
+  height: 1px !important;
+  background-color: #d1d5db !important;
+  opacity: 0.5 !important;
+}
+
+[data-theme="dark"]
+  .sidebar-navigation
+  .navigation-items
+  .navigation-item::before {
+  background-color: #6b7280 !important;
+}
+
+/* Loading state for dynamic content */
+.sidebar-navigation .loading {
+  padding: 16px !important;
+  text-align: center !important;
+  color: #6b7280 !important;
+  font-size: 0.875rem !important;
+}
+
+[data-theme="dark"] .sidebar-navigation .loading {
+  color: #9ca3af !important;
+}
+
+/* Enhanced focus states for accessibility */
+.sidebar-navigation .navigation-group-title:focus,
+.sidebar-navigation .navigation-item:focus {
+  outline: 2px solid #a855f7 !important;
+  outline-offset: 2px !important;
+}
+
+/* Ensure proper contrast in all themes */
+.sidebar-navigation .navigation-group-title,
+.sidebar-navigation .navigation-item {
+  min-height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Tab Structure for Multilingual Fields */
+.tab-container {
+  margin-bottom: 20px !important;
+}
+
+.tab-navigation {
+  display: flex !important;
+  gap: 8px !important;
+  border-bottom: 2px solid #e5e7eb !important;
+  margin-bottom: 16px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+[data-theme="dark"] .tab-navigation {
+  border-bottom-color: #4b5563 !important;
+}
+
+.tab-navigation li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tab-button {
+  padding: 10px 20px !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-size: 14px !important;
+}
+
+[data-theme="dark"] .tab-button {
+  color: #9ca3af !important;
+}
+
+.tab-button:hover {
+  color: #374151 !important;
+  background-color: #f9fafb !important;
+}
+
+[data-theme="dark"] .tab-button:hover {
+  color: #ffffff !important;
+  background-color: #374151 !important;
+}
+
+.tab-button.active {
+  color: #a855f7 !important;
+  border-bottom-color: #a855f7 !important;
+  background-color: #faf5ff !important;
+}
+
+[data-theme="dark"] .tab-button.active {
+  background-color: rgba(168, 85, 247, 0.1) !important;
+}
+
+.tab-content {
+  display: none !important;
+  padding: 16px !important;
+  background-color: #ffffff !important;
+  border-radius: 8px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+[data-theme="dark"] .tab-content {
+  background-color: #1f2937 !important;
+  border-color: #4b5563 !important;
+}
+
+.tab-content.active {
+  display: block !important;
+}
+
+/* Fieldset with tab class styling */
+fieldset.tab {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* TinyMCE editor styling improvements */
+.mce-tinymce {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+}
+
+[data-theme="dark"] .mce-tinymce {
+  border-color: #4b5563 !important;
+}
+
+.mce-panel {
+  background-color: #ffffff !important;
+}
+
+[data-theme="dark"] .mce-panel {
+  background-color: #1f2937 !important;
+}
+
+/* Flag emoji select styling */
+select[name$="flag_emoji"] {
+  font-size: 20px !important;
+  padding: 8px 12px !important;
+}
+
+select[name$="flag_emoji"] option {
+  font-size: 18px !important;
+  padding: 8px !important;
+}
+
+/* Flag Emoji Select Styling */
+select[name="flag_emoji"] {
+  font-size: 24px !important;
+  padding: 12px 16px !important;
+  min-width: 300px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+select[name="flag_emoji"]:hover {
+  transform: scale(1.02) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+select[name="flag_emoji"] option {
+  font-size: 22px !important;
+  padding: 12px !important;
+  line-height: 1.8 !important;
+}
+
+/* Flag preview container */
+.flag-preview-container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+.flag-preview {
+  font-size: 64px !important;
+  display: inline-block !important;
+  animation: flagBounce 0.5s ease !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1)) !important;
+}
+
+@keyframes flagBounce {
+  0% {
+    transform: scale(0.5) rotate(-10deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Dark mode support for flag select */
+[data-theme="dark"] select[name="flag_emoji"] {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+  border-color: #4b5563 !important;
+}
+
+[data-theme="dark"] select[name="flag_emoji"]:hover {
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1) !important;
+}

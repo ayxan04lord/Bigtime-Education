@@ -1,0 +1,74 @@
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+<!-- Apply Button - Fixed -->
+<button
+  onclick="openApplyModal()"
+  class="hidden lg:block group fixed right-0 top-1/2 -translate-y-1/2 z-50"
+  style="writing-mode: vertical-rl; text-orientation: mixed"
+>
+  <div
+    class="relative bg-gradient-to-b from-primary-700 to-primary-900 px-4 py-14 rounded-l-2xl shadow-2xl transition-all duration-300 group-hover:shadow-2xl group-hover:translate-x-[-6px] overflow-hidden"
+  >
+    <!-- Hover glow effect -->
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-accent-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    ></div>
+
+    <!-- Top icon -->
+    <div
+      class="absolute top-5 left-1/2 -translate-x-1/2 w-7 h-7 bg-accent-500 rounded-full flex items-center justify-center transform rotate-180 transition-all group-hover:scale-110 group-hover:bg-accent-400"
+    >
+      <i
+        class="fas fa-graduation-cap text-primary-900 text-xs transform -rotate-180"
+      ></i>
+    </div>
+
+    <!-- Text -->
+    <span
+      class="relative text-white font-bold text-sm tracking-[0.15em] block mt-4"
+    >
+      {{ translations.button_apply|default:"MÜRACİƏT ET" }}
+    </span>
+
+    <!-- Left accent stripe -->
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-accent-500"></div>
+  </div>
+</button>
+
+<!-- Scroll to Top Button -->
+<button
+  id="scrollTop"
+  onclick="scrollToTop()"
+  class="hidden fixed bottom-6 right-6 z-50 bg-accent-500 hover:bg-accent-600 text-primary-900 w-14 h-14 rounded-full shadow-2xl transition hover-scale"
+  aria-label="Yuxarı qalx"
+>
+  <i class="fas fa-arrow-up text-xl" aria-hidden="true"></i>
+</button>
+
+<!-- AI Chatbot Button (Disabled for now) -->
+<button
+  id="aiChatButton"
+  onclick="toggleAIChat()"
+  class="hidden fixed bottom-44 right-6 z-50 bg-blue-600 hover:bg-blue-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition hover-scale group"
+  aria-label="AI Köməkçi"
+>
+  <i
+    class="fas fa-robot text-2xl group-hover:animate-bounce"
+    aria-hidden="true"
+  ></i>
+  <div
+    class="absolute -top-2 -right-2 w-4 h-4 bg-green-500 rounded-full animate-pulse"
+  ></div>
+</button>
+
+<!-- WhatsApp Floating Button -->
+{% for network in social_networks %} {% if network.platform == 'whatsapp' %}
+<a
+  href="{{ network.get_formatted_url }}"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-24 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition hover-scale animate-pulse-slow"
+  aria-label="WhatsApp ilə əlaqə"
+>
+  <i class="fab fa-whatsapp text-3xl" aria-hidden="true"></i>
+</a>
+{% endif %} {% endfor %}

@@ -1,0 +1,8 @@
+<svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="100" fill="#8B1538" rx="8"/>
+  <text x="100" y="35" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">МГУ</text>
+  <text x="100" y="55" text-anchor="middle" fill="#FFD700" font-family="Arial, sans-serif" font-size="12">Moscow State</text>
+  <text x="100" y="70" text-anchor="middle" fill="#FFD700" font-family="Arial, sans-serif" font-size="12">University</text>
+  <circle cx="30" cy="30" r="15" fill="#FFD700"/>
+  <text x="30" y="35" text-anchor="middle" fill="#8B1538" font-family="Arial, sans-serif" font-size="12" font-weight="bold">M</text>
+</svg>

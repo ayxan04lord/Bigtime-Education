@@ -1,0 +1,192 @@
+{% extends "admin/change_form.html" %} {% load i18n %} {% block extrahead %} {{ block.super }}
+<style>
+  /* Tabbed Interface Styles - Yalnız dillər üçün */
+  .multilingual-tabs {
+    display: flex;
+    border-bottom: 2px solid #e5e7eb;
+    margin: 20px 0;
+    background: #f8fafc;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .multilingual-tab {
+    padding: 16px 24px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .multilingual-tab:hover {
+    color: #334155;
+    background-color: #f1f5f9;
+  }
+
+  .multilingual-tab.active {
+    color: #7c3aed;
+    background-color: #ffffff;
+    border-bottom-color: #7c3aed;
+    box-shadow: 0 -2px 8px rgba(124, 58, 237, 0.1);
+  }
+
+  .tab-flag {
+    font-size: 18px;
+  }
+
+  .tab-content-wrapper {
+    background: #ffffff;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+  }
+
+  /* Əsas fieldlər həmişə görünür */
+  .form fieldset:first-child {
+    display: block !important;
+    margin-bottom: 20px;
+  }
+
+  /* Dil fieldset-lərini gizlət, tabda göstər */
+  .form fieldset:not(:first-child) {
+    display: none !important;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .tab-panel fieldset {
+    display: block !important;
+    margin-bottom: 20px;
+  }
+
+  .tab-panel h2 {
+    color: #1e293b;
+    font-size: 18px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Multilingual Tabs - Yalnız dillər üçün -->
+<div class="multilingual-tabs">
+  <button class="multilingual-tab active" data-tab="az">
+    <span class="tab-flag">🇦🇿</span>
+    {% trans "Azərbaycan" %}
+  </button>
+  <button class="multilingual-tab" data-tab="en">
+    <span class="tab-flag">🇺🇸</span>
+    English
+  </button>
+  <button class="multilingual-tab" data-tab="ru">
+    <span class="tab-flag">🇷🇺</span>
+    Русский
+  </button>
+</div>
+
+<div class="tab-content-wrapper">
+  <!-- Tab Panels - Yalnız dillər üçün -->
+  <div id="tab-az" class="tab-panel active">
+    <!-- Azerbaijani fieldsets will be moved here -->
+  </div>
+
+  <div id="tab-en" class="tab-panel">
+    <!-- English fieldsets will be moved here -->
+  </div>
+
+  <div id="tab-ru" class="tab-panel">
+    <!-- Russian fieldsets will be moved here -->
+  </div>
+
+  <!-- Original form content -->
+  {{ block.super }}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tabs = document.querySelectorAll(".multilingual-tab");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    // Move only language fieldsets to tabs
+    function organizeFieldsets() {
+      const fieldsets = document.querySelectorAll("fieldset");
+
+      fieldsets.forEach((fieldset, index) => {
+        // İlk fieldset (əsas məlumatlar) olduğu yerdə qalır
+        if (index === 0) return;
+
+        const legend = fieldset.querySelector("h2");
+        if (!legend) return;
+
+        const legendText = legend.textContent.toLowerCase();
+        let targetTab = null;
+
+        // Determine target tab based on fieldset title
+        if (legendText.includes("🇦🇿") || legendText.includes("azərbaycan")) {
+          targetTab = "az";
+        } else if (
+          legendText.includes("🇺🇸") ||
+          legendText.includes("ingilis")
+        ) {
+          targetTab = "en";
+        } else if (legendText.includes("🇷🇺") || legendText.includes("rus")) {
+          targetTab = "ru";
+        }
+
+        if (targetTab) {
+          const targetPanel = document.getElementById(`tab-${targetTab}`);
+          if (targetPanel) {
+            // Move fieldset to target tab
+            targetPanel.appendChild(fieldset);
+            fieldset.style.display = "block";
+          }
+        }
+      });
+    }
+
+    // Tab switching functionality
+    function switchTab(targetTab) {
+      // Update tab buttons
+      tabs.forEach((tab) => {
+        tab.classList.remove("active");
+        if (tab.dataset.tab === targetTab) {
+          tab.classList.add("active");
+        }
+      });
+
+      // Update tab panels
+      tabPanels.forEach((panel) => {
+        panel.classList.remove("active");
+        if (panel.id === `tab-${targetTab}`) {
+          panel.classList.add("active");
+        }
+      });
+    }
+
+    // Add click event listeners to tabs
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", function (e) {
+        e.preventDefault();
+        switchTab(this.dataset.tab);
+      });
+    });
+
+    // Initialize
+    organizeFieldsets();
+  });
+</script>
+{% endblock %}

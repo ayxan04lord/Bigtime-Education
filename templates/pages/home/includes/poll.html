@@ -1,0 +1,418 @@
+{% load static %}
+
+<style>
+  /* Custom radio button styling */
+  .poll-radio:checked + .poll-option-box {
+    border-color: #2563eb !important;
+    background-color: #eff6ff !important;
+  }
+
+  .poll-radio:checked + .poll-option-box .poll-radio-circle {
+    border-color: #2563eb !important;
+    background-color: #2563eb !important;
+  }
+
+  .poll-radio:checked + .poll-option-box .poll-radio-check {
+    opacity: 1 !important;
+  }
+</style>
+
+<!-- Poll Section -->
+{% if active_poll or voted_polls %}
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto">
+      <!-- Section Header -->
+
+      <!-- Poll Container -->
+      <div class="relative">
+        <!-- Voted Polls -->
+        {% for poll in voted_polls %}
+        <div
+          class="poll-card hidden bg-gradient-to-br from-gray-100 to-gray-50 rounded-3xl shadow-md p-8 md:p-12 border-2 border-gray-200"
+          data-poll-id="{{ poll.id }}"
+        >
+          <h3
+            class="text-2xl md:text-3xl font-bold text-gray-700 mb-8 text-center"
+          >
+            {{ poll.question_az }}
+          </h3>
+
+          <!-- Voting Form -->
+          <div class="space-y-4">
+            {% for option in poll.options.all %}
+            <label class="block cursor-pointer">
+              <input
+                type="radio"
+                name="poll_option_{{ poll.id }}"
+                value="{{ option.id }}"
+                class="hidden poll-radio"
+              />
+              <div
+                class="poll-option-box p-5 border-2 border-gray-300 rounded-xl hover:border-primary-500 transition-all duration-300 hover:shadow-lg"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-lg font-semibold text-gray-800">
+                    {{ option.text_az }}
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="text-sm font-bold text-primary-600 option-percentage-{{ option.id }}"
+                    >
+                      {{ option.get_percentage }}%
+                    </span>
+                    <div
+                      class="poll-radio-circle w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center transition-all duration-300"
+                    >
+                      <svg
+                        class="poll-radio-check w-3 h-3 text-white opacity-0 transition-opacity duration-300"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="w-full bg-gray-200 rounded-full h-2 overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-primary-500 to-primary-600 h-2 rounded-full transition-all duration-1000 ease-out option-progress-{{ option.id }}"
+                    style="width: {{ option.get_percentage }}%"
+                  ></div>
+                </div>
+                <p
+                  class="text-xs text-gray-500 mt-1 option-votes-{{ option.id }}"
+                >
+                  {{ option.vote_count }} səs
+                </p>
+              </div>
+            </label>
+            {% endfor %}
+          </div>
+
+          <!-- Vote Button -->
+          <button
+            class="vote-btn w-full mt-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white text-xl font-bold rounded-xl transition-all shadow-lg hover:shadow-xl"
+            data-poll-id="{{ poll.id }}"
+          >
+            <i class="fas fa-vote-yea mr-2"></i>
+            Səs ver
+          </button>
+
+          <div class="mt-6 p-4 bg-blue-50 rounded-lg text-center">
+            <p class="text-gray-700">
+              <i class="fas fa-users mr-2"></i>
+              Ümumi səs sayı:
+              <span class="font-bold poll-total-{{ poll.id }}"
+                >{{ poll.total_votes }}</span
+              >
+            </p>
+          </div>
+
+          <div class="mt-4 text-center">
+            <span
+              class="inline-flex items-center px-4 py-2 bg-green-100 text-green-700 rounded-full"
+            >
+              <i class="fas fa-check-circle mr-2"></i>
+              Səs verildi
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+
+        <!-- Active Poll -->
+        {% if active_poll %}
+        <div
+          class="poll-card bg-gradient-to-br from-primary-50 to-white rounded-3xl shadow-md p-8 md:p-12 border-2 border-primary-100"
+          data-poll-id="{{ active_poll.id }}"
+        >
+          <h3
+            class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center"
+          >
+            {{ active_poll.question_az }}
+          </h3>
+
+          <!-- Poll Form -->
+          <div id="pollForm">
+            <div class="space-y-4">
+              {% for option in active_poll.options.all %}
+              <label class="block cursor-pointer">
+                <input
+                  type="radio"
+                  name="poll_option_{{ active_poll.id }}"
+                  value="{{ option.id }}"
+                  class="hidden poll-radio"
+                />
+                <div
+                  class="poll-option-box p-5 border-2 border-gray-200 rounded-xl hover:border-primary-500 transition-all duration-300 hover:shadow-lg"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-semibold text-gray-800">
+                      {{ option.text_az }}
+                    </span>
+                    <div
+                      class="poll-radio-circle w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center transition-all duration-300"
+                    >
+                      <svg
+                        class="poll-radio-check w-3 h-3 text-white opacity-0 transition-opacity duration-300"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </label>
+              {% endfor %}
+            </div>
+
+            <!-- Vote Button -->
+            <button
+              class="vote-btn w-full mt-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white text-xl font-bold rounded-xl transition-all shadow-lg hover:shadow-xl"
+              data-poll-id="{{ active_poll.id }}"
+            >
+              <i class="fas fa-vote-yea mr-2"></i>
+              Səs ver
+            </button>
+          </div>
+
+          <!-- Results (Hidden initially) -->
+          <div id="pollResults" class="hidden">
+            <div class="space-y-4">
+              {% for option in active_poll.options.all %}
+              <div class="poll-result-item" data-option-id="{{ option.id }}">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-lg font-semibold text-gray-800">
+                    {{ option.text_az }}
+                  </span>
+                  <span class="text-lg font-bold text-primary-600 percentage">
+                    {{ option.get_percentage }}%
+                  </span>
+                </div>
+                <div
+                  class="w-full bg-gray-200 rounded-full h-4 overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-primary-500 to-primary-600 h-4 rounded-full transition-all duration-1000 ease-out progress-bar"
+                    style="width: {{ option.get_percentage }}%"
+                  ></div>
+                </div>
+                <p class="text-sm text-gray-500 mt-1 vote-count">
+                  {{ option.vote_count }} səs
+                </p>
+              </div>
+              {% endfor %}
+            </div>
+
+            <div class="mt-8 p-4 bg-blue-50 rounded-lg text-center">
+              <p class="text-gray-700">
+                <i class="fas fa-users mr-2"></i>
+                Ümumi səs sayı:
+                <span class="font-bold total-votes"
+                  >{{ active_poll.total_votes }}</span
+                >
+              </p>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div
+            id="pollError"
+            class="hidden mt-4 p-4 bg-red-50 border border-red-200 rounded-lg"
+          >
+            <p class="text-red-600 text-center">
+              <i class="fas fa-exclamation-circle mr-2"></i>
+              <span id="errorMessage"></span>
+            </p>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Navigation Arrows -->
+        {% if voted_polls %}
+        <div class="grid grid-cols-3 items-center mt-8 gap-4">
+          <div class="flex justify-start">
+            <button
+              id="prevPoll"
+              class="flex items-center gap-2 px-6 py-3 bg-white border-2 border-primary-600 text-primary-600 rounded-xl hover:bg-primary-50 transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <i class="fas fa-chevron-left"></i>
+              <span class="font-semibold">Əvvəlki</span>
+            </button>
+          </div>
+
+          <div class="text-center">
+            <p class="text-gray-600">
+              <span id="currentPollNum" class="font-bold text-primary-600"
+                >1</span
+              >
+              /
+              <span id="totalPollNum" class="font-bold"
+                >{% if active_poll %}{{ voted_polls|length|add:1 }}{% else %}{{ voted_polls|length }}{% endif %}</span
+              >
+            </p>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              id="nextPoll"
+              class="flex items-center gap-2 px-6 py-3 bg-white border-2 border-primary-600 text-primary-600 rounded-xl hover:bg-primary-50 transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span class="font-semibold">Növbəti</span>
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const pollCards = document.querySelectorAll('.poll-card');
+    const prevBtn = document.getElementById('prevPoll');
+    const nextBtn = document.getElementById('nextPoll');
+    const currentPollNum = document.getElementById('currentPollNum');
+
+    let currentIndex = pollCards.length - 1;
+    const totalPolls = pollCards.length;
+
+    if (pollCards.length > 0) {
+      showPoll(currentIndex);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        if (currentIndex > 0) {
+          currentIndex--;
+          showPoll(currentIndex);
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        if (currentIndex < totalPolls - 1) {
+          currentIndex++;
+          showPoll(currentIndex);
+        }
+      });
+    }
+
+    function showPoll(index) {
+      pollCards.forEach(card => card.classList.add('hidden'));
+      pollCards[index].classList.remove('hidden');
+
+      if (currentPollNum) {
+        currentPollNum.textContent = index + 1;
+      }
+
+      // Update button states
+      if (prevBtn) {
+        prevBtn.disabled = index === 0;
+        if (index === 0) {
+          prevBtn.classList.add('opacity-50', 'cursor-not-allowed', 'hidden');
+        } else {
+          prevBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'hidden');
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = index === totalPolls - 1;
+        if (index === totalPolls - 1) {
+          nextBtn.classList.add('opacity-50', 'cursor-not-allowed', 'hidden');
+        } else {
+          nextBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'hidden');
+        }
+      }
+    }
+
+    // Vote functionality for all polls
+    document.querySelectorAll('.vote-btn').forEach(btn => {
+      btn.addEventListener('click', async function() {
+        const pollId = this.getAttribute('data-poll-id');
+        const selectedOption = document.querySelector(`input[name="poll_option_${pollId}"]:checked`);
+
+        if (!selectedOption) {
+          alert('Zəhmət olmasa bir variant seçin');
+          return;
+        }
+
+        this.disabled = true;
+        const originalHTML = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Göndərilir...';
+
+        try {
+          const formData = new FormData();
+          formData.append('poll_id', pollId);
+          formData.append('option_id', selectedOption.value);
+          formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+          const response = await fetch('{% url "home:poll_vote" %}', {
+            method: 'POST',
+            body: formData
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            // Update results
+            data.results.forEach(result => {
+              const percentageEl = document.querySelector(`.option-percentage-${result.id}`);
+              const progressEl = document.querySelector(`.option-progress-${result.id}`);
+              const votesEl = document.querySelector(`.option-votes-${result.id}`);
+
+              if (percentageEl) percentageEl.textContent = result.percentage + '%';
+              if (progressEl) progressEl.style.width = result.percentage + '%';
+              if (votesEl) votesEl.textContent = result.votes + ' səs';
+            });
+
+            const totalEl = document.querySelector(`.poll-total-${pollId}`);
+            if (totalEl) totalEl.textContent = data.total_votes;
+
+            // Show success message
+            this.innerHTML = '<i class="fas fa-check mr-2"></i>' + data.message;
+            this.classList.remove('from-primary-600', 'to-primary-700');
+            this.classList.add('from-green-500', 'to-green-600');
+
+            setTimeout(() => {
+              this.innerHTML = originalHTML;
+              this.classList.remove('from-green-500', 'to-green-600');
+              this.classList.add('from-primary-600', 'to-primary-700');
+              this.disabled = false;
+            }, 2000);
+
+            // If it's the active poll and there's a next poll, reload after showing results
+            if (data.next_poll && pollId == {{ active_poll.id|default:"null" }}) {
+              setTimeout(() => {
+                location.reload();
+              }, 3000);
+            }
+          } else {
+            alert(data.error);
+            this.disabled = false;
+            this.innerHTML = originalHTML;
+          }
+        } catch (error) {
+          alert('Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
+          this.disabled = false;
+          this.innerHTML = originalHTML;
+        }
+      });
+    });
+  });
+</script>
+{% endif %}

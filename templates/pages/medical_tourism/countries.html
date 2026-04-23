@@ -1,0 +1,100 @@
+{% extends "layouts/base.html" %} {% load static %} {% load multilingual_tags %} {% block title %}Ölkələr - Tibbi Turizm - {{ block.super }}{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+<section class="bg-gray-100 py-4">
+  <div class="container mx-auto px-4">
+    <nav class="flex" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a
+            href="{% url 'home:index' %}"
+            class="text-gray-700 hover:text-primary-700"
+          >
+            <i class="fas fa-home mr-2"></i>Ana Səhifə
+          </a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+            <a
+              href="{% url 'medical_tourism:index' %}"
+              class="text-gray-700 hover:text-primary-700"
+            >
+              Tibbi Turizm
+            </a>
+          </div>
+        </li>
+        <li aria-current="page">
+          <div class="flex items-center">
+            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+            <span class="text-gray-500">Ölkələr</span>
+          </div>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Countries Grid -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-primary-700 mb-4">
+        <i class="fas fa-globe mr-3"></i>
+        Tibbi Turizm Ölkələri
+      </h1>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+        Yüksək keyfiyyətli tibbi xidmətlər təklif edən ölkələr
+      </p>
+    </div>
+
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+    >
+      {% for country in countries %}
+      <a
+        href="{{ country.get_absolute_url }}"
+        class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <div class="relative h-56 overflow-hidden">
+          <img
+            src="{{ country.image.url }}"
+            alt="{{ country|localize:'name' }}"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"
+          ></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <div class="flex items-center space-x-4">
+              {% if country.flag_emoji %}
+              <img
+                src="https://flagcdn.com/w80/{{ country.flag_emoji }}.png"
+                alt="{{ country|localize:'name' }}"
+                class="w-12 h-9 object-cover rounded shadow-lg"
+              />
+              {% endif %}
+              <h3 class="text-white font-bold text-2xl">
+                {{ country|localize:'name' }}
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-accent-500 font-semibold"> Ətraflı məlumat </span>
+            <i
+              class="fas fa-arrow-right text-accent-500 group-hover:translate-x-2 transition-transform"
+            ></i>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="col-span-3 text-center py-12">
+        <i class="fas fa-info-circle text-6xl text-gray-300 mb-4"></i>
+        <p class="text-gray-500 text-lg">Hələlik ölkə əlavə edilməyib</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

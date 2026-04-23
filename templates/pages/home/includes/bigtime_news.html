@@ -1,0 +1,116 @@
+{% load static %} {% load multilingual_tags %} {% load translation_tags %}
+
+<!-- Big Time News Section -->
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-primary-700 mb-4">
+        {{ translations.home_bigtime_news_title|default:"Big Time xəbərləri" }}
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {{ translations.home_bigtime_news_description|default:"BIG TIME Education-dan ən son xəbərlər və yeniliklər. Təhsil dünyasından maraqlı məlumatlar və faydalı məsləhətlər." }}
+      </p>
+    </div>
+
+    {% if bigtime_news %}
+    <!-- News Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      {% for news in bigtime_news %}
+      <article
+        class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover-lift"
+      >
+        <!-- News Image -->
+        <div class="aspect-[16/9] relative overflow-hidden">
+          {% if news.image %}
+          <img
+            src="{{ news.image.url }}"
+            alt="{{ news|get_field_by_language:'title' }}"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          />
+          {% else %}
+          <div
+            class="w-full h-full bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center"
+          >
+            <i class="fas fa-newspaper text-white text-4xl opacity-50"></i>
+          </div>
+          {% endif %}
+
+          <!-- Featured Badge -->
+          {% if news.is_featured %}
+          <div
+            class="absolute top-4 right-4 bg-accent-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg"
+          >
+            <i class="fas fa-star mr-1"></i>
+            {{ translations.featured_news|default:"Seçilmiş" }}
+          </div>
+          {% endif %}
+
+          <!-- Date Badge -->
+          <div
+            class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm text-primary-700 px-3 py-1 rounded-full text-sm font-semibold"
+          >
+            <i class="fas fa-calendar mr-1"></i>
+            {{ news.published_date|date:"d M Y" }}
+          </div>
+        </div>
+
+        <!-- News Content -->
+        <div class="p-6">
+          <h3
+            class="text-xl font-bold text-gray-800 group-hover:text-primary-600 transition-colors duration-300 mb-3 line-clamp-2"
+          >
+            {{ news|get_field_by_language:"title" }}
+          </h3>
+
+          {% if news.description_az or news.description_en or news.description_ru %}
+          <p class="text-gray-600 mb-4 line-clamp-3">
+            {{ news|get_field_by_language:"description" }}
+          </p>
+          {% endif %}
+
+          <!-- Read More Button -->
+          <a
+            href="{{ news.get_absolute_url }}"
+            class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition-colors group/link"
+          >
+            {{ translations.read_more|default:"Ətraflı oxu" }}
+            <i
+              class="fas fa-arrow-right ml-2 group-hover/link:translate-x-1 transition-transform"
+            ></i>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- View All News Button -->
+    {% if total_bigtime_news > 6 %}
+    <div class="text-center">
+      <a
+        href="{% url 'news:bigtime_news' %}"
+        class="inline-flex items-center bg-primary-600 hover:bg-primary-700 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
+      >
+        <i class="fas fa-newspaper mr-3"></i>
+        {{ translations.view_all_news|default:"Bütün xəbərlərə bax" }}
+        <i class="fas fa-arrow-right ml-3"></i>
+      </a>
+    </div>
+    {% endif %} {% else %}
+    <!-- No News State -->
+    <div class="text-center py-16">
+      <div
+        class="inline-flex items-center justify-center w-24 h-24 bg-gray-200 rounded-full mb-6"
+      >
+        <i class="fas fa-newspaper text-gray-400 text-3xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-700 mb-4">
+        {{ translations.no_news_yet|default:"Hələlik xəbər yoxdur" }}
+      </h3>
+      <p class="text-gray-500 max-w-md mx-auto">
+        {{ translations.no_news_description|default:"Tezliklə maraqlı xəbərlər və yeniliklər əlavə ediləcək." }}
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>

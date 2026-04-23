@@ -1,0 +1,98 @@
+{% extends 'layouts/base.html' %} {% load static %} {% load multilingual_tags %}
+{% block title %}{{ page_title }}{% endblock %} {% block meta_description %}{{ meta_description }}{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+{% include 'includes/breadcrumb.html' %}
+
+<!-- Partners Section -->
+<section class="py-20 bg-white animate-on-scroll">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-primary-900 mb-4">
+        {{ translations.title_partners|default:"Partnyorlarımız" }}
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        {{ translations.desc_partners|default:"Dünya səviyyəsində təhsil təklif edən etibarlı tərəfdaşlarımız" }}
+      </p>
+    </div>
+
+    {% if partners %}
+    <!-- Partners Grid Container -->
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+    >
+      {% for partner in partners %}
+      <div
+        class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 group overflow-hidden border border-gray-100"
+      >
+        <!-- Partner Image -->
+        <div class="aspect-[4/3] relative overflow-hidden">
+          {% if partner.logo %}
+          <img
+            src="{{ partner.logo.url }}"
+            alt="{{ partner.name_az }}"
+            class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
+          />
+          {% else %}
+          <div
+            class="w-full h-full bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center"
+          >
+            <i class="fas fa-university text-primary-400 text-5xl"></i>
+          </div>
+          {% endif %}
+
+          <!-- Overlay on hover -->
+          <div
+            class="absolute inset-0 bg-primary-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          ></div>
+        </div>
+
+        <!-- Partner Info -->
+        <div class="p-6">
+          <h3
+            class="text-lg font-bold text-gray-800 group-hover:text-primary-600 transition-colors duration-300 text-center leading-tight"
+          >
+            {{ partner|get_field_by_language:"name" }}
+          </h3>
+
+          <!-- Decorative line -->
+          <div
+            class="w-12 h-1 bg-accent-400 mx-auto mt-3 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+          ></div>
+
+          <!-- Website Link -->
+          {% if partner.website %}
+          <div class="text-center mt-4">
+            <a
+              href="{{ partner.website }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            >
+              <i class="fas fa-external-link-alt mr-2"></i>
+              {{ translations.word_website|default:"Veb sayt" }}
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <!-- No Partners Message -->
+    <div class="text-center py-16">
+      <i class="fas fa-handshake text-gray-300 text-6xl mb-6"></i>
+      <h3 class="text-xl font-semibold text-gray-500 mb-2">
+        {{ translations.msg_no_partners|default:"Hələlik partnyorumuz yoxdur" }}
+      </h3>
+      <p class="text-gray-400">
+        {{ translations.msg_coming_soon|default:"Tezliklə əlavə ediləcək" }}
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- CTA Section -->
+
+{% endblock %}
