@@ -18,20 +18,16 @@ ALLOWED_HOSTS = ["*"]
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": "bigtime_education",
-        "USER": "root",
-        "PASSWORD": "root",
-        "HOST": "localhost",
-        "PORT": "3306",
-        "OPTIONS": {
-            "charset": "utf8mb4",
-        },
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
 }
 
 # Development specific settings
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Template variable lookup errors - boş string qaytar, exception atma
+TEMPLATES[0]["OPTIONS"]["string_if_invalid"] = ""
 
 # Django Debug Toolbar (əgər istifadə edirsinizsə)
 # INSTALLED_APPS += ['debug_toolbar']
