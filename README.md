@@ -105,7 +105,7 @@ python manage.py runserver
 
 ## Admin Panel
 
-Admin panelə daxil olmaq üçün: http://127.0.0.1:8000/admin/
+Admin panelə daxil olmaq üçün: https://bigtime-education.mindsoft.az/admin/
 
 ## Layihə Strukturu
 
